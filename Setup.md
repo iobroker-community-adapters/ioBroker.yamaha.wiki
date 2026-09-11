@@ -1,0 +1,40 @@
+**English** | [Deutsch](Einrichtung)
+
+# Setup
+
+The short version is in the [adapter documentation](https://github.com/iobroker-community-adapters/ioBroker.yamaha/blob/master/docs/en/README.md) shown inside the admin. This page covers what happens underneath — useful when something does not look the way you expect.
+
+## Do I need this page?
+
+Read on if a device was not found, if only part of your receiver shows up, or if you want to understand why the first start takes a while.
+
+## What happens on the first start
+
+1. **Discovery** — the adapter sends a network search (SSDP) and asks every answering device who it is. Devices you entered by hand are started immediately and are never delayed by the search.
+2. **All three protocols are tried in parallel** — YNCA, MusicCast and XML. Whatever answers is used; a protocol that stays silent simply does not appear.
+3. **The device is asked what it can do.** This is the part that takes time on a receiver: the adapter asks it function by function, at the pace the Yamaha specification requires (10 requests per second). Expect roughly **30 seconds** on a first contact.
+4. **The result is remembered per device.** The next start uses it, so it is fast. The memory is thrown away by itself when the model or the firmware changes — or when an adapter update changes how the questioning works.
+
+## Which protocol is my device using?
+
+Look at `<device>.info.transports.*` — one flag per protocol, `true` if it answered:
+
+| What you see | What it means |
+|---|---|
+| `ynca: true` only | a network AV receiver, roughly 2010–2020, no MusicCast |
+| `ynca: true` + `yxc: true` | a MusicCast AV receiver — the common case from ~2015 |
+| `yxc: true` only | a speaker, soundbar or CD receiver |
+| `xml: true` only | a receiver from before ~2010 |
+| everything `false` | the device did not answer at all — see [Troubleshooting](Troubleshooting) |
+
+You never choose a protocol. Each datapoint is served by whichever one reports it best, and a value written by you is routed to the protocol that can actually set it.
+
+## Devices that cannot be found automatically
+
+A receiver from before about 2010 does not answer a network search and **must** be entered by hand with its IP address. The same applies whenever the device sits in a different network segment than ioBroker, because the search does not cross subnet borders.
+
+Give the receiver a **fixed address** in your router. The adapter recognises a device by its identity rather than its address and follows it when the address changes — but only while the adapter is running. A device that moves while the adapter is stopped is only picked up by the next network search.
+
+## The network interface setting
+
+This setting decides which network card the **search** leaves through. It does **not** affect the port MusicCast devices push their updates to. If you have several network cards and the search finds nothing, naming the right one here usually fixes it.

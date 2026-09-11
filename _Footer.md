@@ -1,0 +1,1 @@
+[Repository](https://github.com/iobroker-community-adapters/ioBroker.yamaha) · [Issues](https://github.com/iobroker-community-adapters/ioBroker.yamaha/issues) · [Changelog](https://github.com/iobroker-community-adapters/ioBroker.yamaha/blob/master/README.md#changelog)

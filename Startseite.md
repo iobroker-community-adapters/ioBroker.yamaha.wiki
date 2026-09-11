@@ -1,0 +1,30 @@
+[English](Home) | **Deutsch**
+
+# ioBroker.yamaha Wiki
+
+Willkommen im **yamaha**-Wiki. Dieser Adapter steuert netzwerkfähige Yamaha-Audiogeräte — AV-Receiver, Stereo-Receiver, MusicCast-Lautsprecher, Soundbars und CD-Receiver — und ersetzt die beiden älteren Adapter `yamaha` und `musiccast` durch einen einzigen.
+
+## Was diesen Adapter unterscheidet
+
+Dein Gerät spricht womöglich **drei verschiedene Protokolle**, und der Adapter nutzt sie **alle gleichzeitig** auf einem Objektbaum:
+
+| Protokoll | Wird genutzt von | Was es beisteuert |
+|---|---|---|
+| **YNCA** | Netzwerk-AV-Receiver von ca. 2010 bis 2020 | die Steuer-Basis: Ein/Aus, Lautstärke, Eingänge, Klangprogramme, Zonen |
+| **MusicCast** | jedes MusicCast-Gerät (ca. ab 2015) | Medienwiedergabe, Tuner, CD, Multiroom, sofortige Push-Meldungen |
+| **XML** | Geräte von vor ca. 2010 | der Weg für die klassische Generation |
+
+Jeder Datenpunkt wird von dem Protokoll bedient, das ihn am besten meldet — du musst nichts auswählen und nicht wissen, welches gerade aktiv ist. Unter `info.transports.*` siehst du, was geantwortet hat.
+
+## Themen
+
+Die deutschen Themenseiten entstehen gerade. Bis dahin findest du sie auf Englisch:
+
+- **[Setup](Setup)** — Gerät finden, manuell eintragen, was die Instanz-Einstellungen bewirken
+- **[Devices](Devices)** — welche Yamaha-Geräte funktionieren und was die jeweilige Klasse kann
+
+Die vollständige Nutzerdokumentation liegt außerdem beim Adapter und wird im Admin bei den Instanz-Einstellungen angezeigt.
+
+## Hilfe bekommen
+
+Fehlermeldungen und Wünsche als [GitHub-Issue](https://github.com/iobroker-community-adapters/ioBroker.yamaha/issues). Bitte immer die **Adapter-Version** und den **genauen Modellnamen** deines Geräts angeben — das Verhalten unterscheidet sich zwischen den Generationen erheblich.
