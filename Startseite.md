@@ -18,12 +18,14 @@ Jeder Datenpunkt wird von dem Protokoll bedient, das ihn am besten meldet — du
 
 ## Themen
 
-Die deutschen Themenseiten entstehen gerade. Bis dahin findest du sie auf Englisch:
+- **[Umstieg](Umstieg)** — von yamaha 0.5.x, von `musiccast` oder von einem früheren 2.x. **Fang hier an, wenn du eines davon schon nutzt.**
+- **[Einrichtung](Einrichtung)** — Gerät finden, von Hand eintragen, was beim ersten Start passiert
+- **[Protokolle](Protokolle)** — warum dein Gerät mehr oder weniger kann als ein anderes
+- **[Datenpunkte](Datenpunkte)** — was im Objektbaum steht und wo du es findest
+- **[Geräte](Geraete)** — welche Yamaha-Geräte funktionieren und was die jeweilige Klasse kann
+- **[Fehlersuche](Fehlersuche)** — nach Symptom sortiert
 
-- **[Setup](Setup)** — Gerät finden, manuell eintragen, was die Instanz-Einstellungen bewirken
-- **[Devices](Devices)** — welche Yamaha-Geräte funktionieren und was die jeweilige Klasse kann
-
-Die vollständige Nutzerdokumentation liegt außerdem beim Adapter und wird im Admin bei den Instanz-Einstellungen angezeigt.
+Die kurze Nutzerdokumentation liegt außerdem beim Adapter und wird im Admin bei den Instanz-Einstellungen angezeigt.
 
 ## Hilfe bekommen
 

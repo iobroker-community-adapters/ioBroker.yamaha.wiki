@@ -18,10 +18,14 @@ Each datapoint is served by the protocol that reports it best — you do not cho
 
 ## Topics
 
-- **[Setup](Setup)** — finding your device, manual entry, what the instance settings do
+- **[Upgrade](Upgrade)** — coming from yamaha 0.5.x, from `musiccast`, or from an earlier 2.x. **Start here if you already run one of them.**
+- **[Setup](Setup)** — finding your device, manual entry, what happens on the first start
+- **[Protocols](Protocols)** — why your device can more or less than someone else's
+- **[Datapoints](Datapoints)** — what is in the object tree and where to find it
 - **[Devices](Devices)** — which Yamaha devices work, and what each class can do
+- **[Troubleshooting](Troubleshooting)** — sorted by symptom
 
-More pages follow. The full user documentation also ships with the adapter and is shown in the admin under the instance settings.
+The short user documentation also ships with the adapter and is shown in the admin under the instance settings.
 
 ## Getting help
 

@@ -1,0 +1,111 @@
+**English** | [Deutsch](Umstieg)
+
+# Upgrading to version 2.x
+
+> ### ⚠️ Read this first if you also run the `musiccast` adapter
+>
+> **Uninstall the `musiccast` adapter BEFORE you update.** Not afterwards — before.
+>
+> This adapter replaces `musiccast`. If both keep running, two adapters talk to the same receiver:
+> both poll it, both switch it, and you end up with two object trees showing different values for
+> the same thing. Delete the `musiccast` instance in the ioBroker admin, then update.
+
+## Which case are you?
+
+| You currently run | Go to |
+|---|---|
+| `yamaha` 0.5.x (the old adapter) | [Coming from yamaha 0.5.x](#coming-from-yamaha-05x) |
+| `musiccast` | [Coming from musiccast](#coming-from-musiccast) |
+| `yamaha` 1.x or 2.x | [Coming from 1.x or 2.x](#coming-from-1x-or-2x) |
+
+---
+
+## Coming from yamaha 0.5.x
+
+Version 0.5.4 is from June 2024. Since then the object tree was rebuilt three times.
+
+### What you have to expect
+
+**Every datapoint has a new path.** Scripts, VIS bindings, Alexa/Google links and history recordings
+that point at the old paths stop working. This is not a bug you can configure away — the old tree is
+gone.
+
+**You will see four dialogs in a row.** The adapter announces every tree change since your version:
+one for 1.0.0, one for 2.0.0, one for 2.2.0 and one for 2.8.0. Confirm all four. They tell you the
+same thing this page does.
+
+**Your IP address is carried over.** The old adapter had one device in its settings; the new one has
+a device list. The address moves across by itself on the first start — you do not have to type it in
+again.
+
+**The old datapoints are deleted, not left behind.** The `system` folder, the flat `zone2`/`zone3`/
+`zone4` folders and everything under them disappear on the first start. The adapter does not leave
+orphans lying around.
+
+### Do it in this order
+
+1. **Write down what you use.** Open your scripts and VIS views and note which yamaha datapoints
+   appear in them. This is the only step you cannot do afterwards — once you update, the old tree is
+   gone and you cannot look up what used to be there.
+2. **Uninstall `musiccast`**, if you have it (see the box at the top).
+3. **Update the adapter** in the ioBroker admin.
+4. **Wait for the first start.** The adapter asks your receiver what it can do, function by function,
+   at the pace the Yamaha specification allows. On a receiver this takes about half a minute. Do not
+   restart it in between.
+5. **Look at the new tree.** Your receiver is now a device node with themed folders. Find the
+   datapoints from step 1 in their new place — see [Datapoints](Datapoints).
+6. **Fix your scripts and views.**
+
+### Where things went
+
+| The old adapter had | Now |
+|---|---|
+| everything flat under the instance | one device node per receiver, themed folders below |
+| `system.*` | split up: model and firmware to `info`, HDMI to `hdmi`, speakers to `advanced` |
+| `zone2` · `zone3` · `zone4` | `multiroom.zone2` · `multiroom.zone3` · `multiroom.zone4` |
+| one block of playback states per source | ONE `player` block per zone, showing whatever is playing |
+| `Commands` · `Realtime` | gone — the normal datapoints are writable directly |
+
+A full walk through the groups is on the [Datapoints](Datapoints) page.
+
+### If you want to go back
+
+Install 0.5.4 again from the ioBroker admin (Adapter list → yamaha → the version dropdown). The new
+tree stays behind as an orphan; delete the object `yamaha.0` in the object browser before you start
+the old version, otherwise you keep both.
+
+---
+
+## Coming from musiccast
+
+`musiccast` and `yamaha` are two different adapters with two different namespaces
+(`musiccast.0.…` versus `yamaha.0.…`). There is no automatic takeover, and this adapter never
+touches the other one — you do the move yourself.
+
+1. **Install `yamaha`** and leave the device list empty. The adapter finds MusicCast devices on the
+   network by itself.
+2. **Check the new tree.** Everything your MusicCast device can do appears under `yamaha.0.<device>`.
+   If your device is also an AV receiver, you now get considerably more than before, because the
+   adapter additionally talks YNCA to it.
+3. **Move your scripts and views** to the new paths — see [Datapoints](Datapoints).
+4. **Delete the `musiccast` instance.** Not before this step, so you can compare, but do not leave it
+   running permanently: two adapters on one device get in each other's way.
+
+## Coming from 1.x or 2.x
+
+Update normally. The adapter announces each tree change with a dialog and cleans up behind itself.
+Two changes are worth knowing:
+
+- **2.2.0** — `player.elapsedTime` and `player.totalTime` became numbers in seconds. The readable
+  form (`1:23`) moved to `player.elapsedTimeText` and `player.totalTimeText`.
+- **2.8.0** — `volume` now carries the scale your receiver itself displays, and its range is what the
+  receiver accepts. On a MusicCast receiver set to its number display this changes the value: where a
+  script wrote `-39`, it now writes `41.5`. The datapoints `actualVolume`, `actualVolumeMode` and
+  `inputText` are gone; `volume` and `input` carry the same information. If your widget expects
+  0–100, switch on **Volume as 0–100 %** in the instance settings.
+
+## Still stuck?
+
+[Troubleshooting](Troubleshooting) covers the usual symptoms. If your problem is not there, open an
+[issue](https://github.com/iobroker-community-adapters/ioBroker.yamaha/issues) with your adapter
+version, the exact model name and what you see.

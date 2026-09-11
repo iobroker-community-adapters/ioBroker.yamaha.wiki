@@ -1,0 +1,114 @@
+[English](Upgrade) | **Deutsch**
+
+# Umstieg auf Version 2.x
+
+> ### ⚠️ Zuerst lesen, wenn du auch den `musiccast`-Adapter nutzt
+>
+> **Deinstalliere den `musiccast`-Adapter, BEVOR du updatest.** Nicht danach — vorher.
+>
+> Dieser Adapter ersetzt `musiccast`. Wenn beide weiterlaufen, sprechen zwei Adapter denselben
+> Receiver an: beide fragen ihn ab, beide schalten ihn, und du hast zwei Objektbäume, die für
+> dieselbe Sache verschiedene Werte zeigen. Lösche die `musiccast`-Instanz im ioBroker-Admin, dann
+> update.
+
+## Welcher Fall bist du?
+
+| Du nutzt aktuell | Weiter bei |
+|---|---|
+| `yamaha` 0.5.x (der alte Adapter) | [Von yamaha 0.5.x](#von-yamaha-05x) |
+| `musiccast` | [Von musiccast](#von-musiccast) |
+| `yamaha` 1.x oder 2.x | [Von 1.x oder 2.x](#von-1x-oder-2x) |
+
+---
+
+## Von yamaha 0.5.x
+
+Version 0.5.4 ist von Juni 2024. Seitdem wurde der Objektbaum dreimal neu gebaut.
+
+### Worauf du dich einstellen musst
+
+**Jeder Datenpunkt hat einen neuen Pfad.** Skripte, VIS-Bindungen, Alexa-/Google-Verknüpfungen und
+Aufzeichnungen, die auf die alten Pfade zeigen, funktionieren nicht mehr. Das ist kein Fehler, den
+man wegkonfigurieren kann — der alte Baum ist weg.
+
+**Du bekommst vier Dialoge hintereinander.** Der Adapter meldet jede Baum-Änderung seit deiner
+Version: eine für 1.0.0, eine für 2.0.0, eine für 2.2.0 und eine für 2.8.0. Bestätige alle vier. Sie
+sagen dasselbe wie diese Seite.
+
+**Deine IP-Adresse wird übernommen.** Der alte Adapter hatte ein Gerät in den Einstellungen, der neue
+hat eine Geräteliste. Die Adresse wandert beim ersten Start von selbst hinüber — du musst sie nicht
+neu eintragen.
+
+**Die alten Datenpunkte werden gelöscht, nicht liegen gelassen.** Der Ordner `system`, die flachen
+Ordner `zone2`/`zone3`/`zone4` und alles darunter verschwinden beim ersten Start. Der Adapter lässt
+keine Leichen zurück.
+
+### Geh in dieser Reihenfolge vor
+
+1. **Schreib auf, was du benutzt.** Öffne deine Skripte und VIS-Ansichten und notiere, welche
+   yamaha-Datenpunkte darin vorkommen. Das ist der einzige Schritt, den du nicht nachholen kannst —
+   nach dem Update ist der alte Baum weg und du kannst nicht mehr nachsehen, was dort stand.
+2. **Deinstalliere `musiccast`**, falls vorhanden (siehe Kasten oben).
+3. **Update den Adapter** im ioBroker-Admin.
+4. **Warte den ersten Start ab.** Der Adapter fragt deinen Receiver Funktion für Funktion, was er
+   kann — in dem Tempo, das die Yamaha-Spezifikation erlaubt. Bei einem Receiver dauert das etwa eine
+   halbe Minute. Starte ihn zwischendurch nicht neu.
+5. **Sieh dir den neuen Baum an.** Dein Receiver ist jetzt ein Geräte-Knoten mit thematischen
+   Ordnern. Such die Datenpunkte aus Schritt 1 an ihrem neuen Platz — siehe
+   [Datenpunkte](Datenpunkte).
+6. **Zieh deine Skripte und Ansichten nach.**
+
+### Wo was hingewandert ist
+
+| Der alte Adapter hatte | Jetzt |
+|---|---|
+| alles flach unter der Instanz | ein Geräte-Knoten je Receiver, darunter thematische Ordner |
+| `system.*` | aufgeteilt: Modell und Firmware nach `info`, HDMI nach `hdmi`, Lautsprecher nach `advanced` |
+| `zone2` · `zone3` · `zone4` | `multiroom.zone2` · `multiroom.zone3` · `multiroom.zone4` |
+| je Quelle ein Block Wiedergabe-Zustände | EIN `player`-Block je Zone, der zeigt was gerade läuft |
+| `Commands` · `Realtime` | weg — die normalen Datenpunkte sind direkt beschreibbar |
+
+Ein vollständiger Gang durch die Gruppen steht auf der Seite [Datenpunkte](Datenpunkte).
+
+### Wenn du zurück willst
+
+Installiere 0.5.4 erneut über den ioBroker-Admin (Adapterliste → yamaha → Versionsauswahl). Der neue
+Baum bleibt als Leiche stehen; lösche das Objekt `yamaha.0` im Objektbrowser, bevor du die alte
+Version startest, sonst hast du beide.
+
+---
+
+## Von musiccast
+
+`musiccast` und `yamaha` sind zwei verschiedene Adapter mit zwei verschiedenen Namensräumen
+(`musiccast.0.…` gegenüber `yamaha.0.…`). Es gibt keine automatische Übernahme, und dieser Adapter
+fasst den anderen nie an — den Umzug machst du selbst.
+
+1. **Installiere `yamaha`** und lass die Geräteliste leer. Der Adapter findet MusicCast-Geräte im
+   Netz von selbst.
+2. **Sieh dir den neuen Baum an.** Alles, was dein MusicCast-Gerät kann, steht unter
+   `yamaha.0.<gerät>`. Ist dein Gerät zusätzlich ein AV-Receiver, bekommst du jetzt deutlich mehr als
+   vorher, weil der Adapter zusätzlich YNCA mit ihm spricht.
+3. **Zieh Skripte und Ansichten** auf die neuen Pfade um — siehe [Datenpunkte](Datenpunkte).
+4. **Lösche die `musiccast`-Instanz.** Nicht vor diesem Schritt, damit du vergleichen kannst — aber
+   lass sie nicht dauerhaft laufen: zwei Adapter an einem Gerät kommen sich in die Quere.
+
+## Von 1.x oder 2.x
+
+Ganz normal updaten. Der Adapter meldet jede Baum-Änderung mit einem Dialog und räumt hinter sich
+auf. Zwei Änderungen sind es wert, sie zu kennen:
+
+- **2.2.0** — `player.elapsedTime` und `player.totalTime` wurden Zahlen in Sekunden. Die lesbare Form
+  (`1:23`) steht seither in `player.elapsedTimeText` und `player.totalTimeText`.
+- **2.8.0** — `volume` trägt jetzt die Skala, die dein Receiver selbst anzeigt, und der Bereich ist
+  das, was der Receiver annimmt. Auf einem MusicCast-Receiver mit Zahlen-Anzeige ändert das den Wert:
+  wo ein Skript bisher `-39` geschrieben hat, schreibt es jetzt `41,5`. Die Datenpunkte
+  `actualVolume`, `actualVolumeMode` und `inputText` fallen weg; `volume` und `input` tragen dieselbe
+  Auskunft. Erwartet dein Widget 0–100, schalte in den Instanz-Einstellungen
+  **Lautstärke als 0–100 %** ein.
+
+## Kommst du nicht weiter?
+
+[Fehlersuche](Fehlersuche) deckt die üblichen Symptome ab. Steht dein Problem nicht dabei, mach ein
+[Issue](https://github.com/iobroker-community-adapters/ioBroker.yamaha/issues) auf — mit
+Adapter-Version, genauem Modellnamen und dem, was du siehst.
