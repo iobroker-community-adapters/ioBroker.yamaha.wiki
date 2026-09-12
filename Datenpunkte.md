@@ -49,7 +49,7 @@ du in 90 % aller Skripte brauchst.
 > Dezibel-Anzeige, sonst seine eigene Zahlen-Skala, und der Bereich ist das, was dieser Receiver
 > annimmt. Zonen können sich voneinander unterscheiden, weil der Receiver sie je Zone meldet. Willst
 > du lieber 0–100 % (das erwarten die meisten VIS-Widgets), schalte **Lautstärke als 0–100 %** ein —
-> auf der Karte dieses Receivers im Reiter Geräte oder in seinem Anlegen-/Bearbeiten-Dialog. Dann
+> im Anlegen-/Bearbeiten-Dialog der Karte dieses Receivers, dort wo auch Name und Adresse stehen. Dann
 > trägt jeder Lautstärke-Datenpunkt dieses Receivers in jeder Zone einen Prozentwert. Der Schalter
 > gehört dem Gerät: dass ein Receiver Prozent zeigt, sagt nichts über die anderen. (Bis 2.8.0 war es
 > eine einzelne Instanz-Einstellung für alle; ein Update behält für jeden Receiver, was er hatte.)
