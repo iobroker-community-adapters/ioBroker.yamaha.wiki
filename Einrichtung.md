@@ -49,6 +49,32 @@ Gib dem Receiver eine **feste Adresse** im Router. Der Adapter erkennt ein Gerä
 statt an seiner Adresse und folgt ihm bei einem Wechsel — aber nur, solange der Adapter läuft. Ein
 Gerät, das umzieht während der Adapter steht, wird erst von der nächsten Netzwerksuche eingefangen.
 
+## Von Hand eingetragene und gefundene Geräte nebeneinander (seit 2.9.0)
+
+Beide Speicher laufen zusammen. Bis 2.9.0 **war** die Geräteliste der Schalter: ein einziger Eintrag
+darin hat die Netzwerksuche für die ganze Instanz beendet — jedes vorher gefundene Gerät fiel aus dem
+Lauf, und sein Objektbaum ging mit. Die laufende Menge ist jetzt die Vereinigung beider, und eine
+Einstellung entscheidet, ob überhaupt gesucht wird:
+
+| **Netzsuche nach Geräten** | Was passiert |
+|---|---|
+| _Automatisch (solange die Liste leer ist)_ — die Vorgabe | sucht, solange du nichts eingetragen hast; genau so lief jede Anlage vor 2.9.0, ein Update ändert also von sich aus nichts |
+| _Immer_ | sucht zusätzlich zu den eingetragenen Geräten — Mischbetrieb |
+| _Nie_ | nur deine Liste, keine Suche |
+
+**Jede Karte zeigt, woher ihr Gerät kommt:** ein kleiner Stift für _von Hand eingetragen_, eine Lupe für
+_im Netzwerk gefunden_. An diesem Marker hängt auch, ob nach einem ausgefallenen Gerät wieder gesucht
+wird — ein gefundenes kann umgezogen sein, ein eingetragenes steht an der Adresse, die du getippt hast.
+
+**Jede Karte lässt sich bearbeiten**, auch eine gefundene — Name, Adresse und der Prozent-Schalter. Zwei
+Dinge sind dabei wichtig:
+
+- Gibst du einem gefundenen Receiver im Router eine **feste Adresse** und trägst sie ein, **wandert** das
+  Gerät in deine Liste. Ab da gilt es als von Hand eingetragen und die Suche lässt es in Ruhe. Das ist
+  der vorgesehene Weg — und der Grund, warum die Adresse eines gefundenen Geräts überhaupt änderbar ist.
+- **Die Objekt-Id ändert sich nie**, egal was du tippst — was du tippst, wird der Anzeigename. Umbenennen
+  kostet dich also nie die Datenpunkte, ihre Historie oder deine VIS-Bindungen.
+
 ## Die Einstellung „Netzwerkschnittstelle"
 
 Diese Einstellung bestimmt, über welche Netzwerkkarte die **Suche** rausgeht. Sie beeinflusst **nicht**

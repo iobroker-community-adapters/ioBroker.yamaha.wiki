@@ -35,6 +35,32 @@ A receiver from before about 2010 does not answer a network search and **must** 
 
 Give the receiver a **fixed address** in your router. The adapter recognises a device by its identity rather than its address and follows it when the address changes — but only while the adapter is running. A device that moves while the adapter is stopped is only picked up by the next network search.
 
+## Devices entered by hand and found devices, side by side (since 2.9.0)
+
+Both stores run together. Until 2.9.0 the device list **was** the switch: a single entry in it stopped
+the network search for the whole instance — every device found before that fell out of the run and its
+object tree went with it. The running set is now the union of both, and one setting decides whether the
+search runs at all:
+
+| **Search the network for devices** | What happens |
+|---|---|
+| _Automatically (while the list is empty)_ — the default | searches as long as you have entered nothing; that is what every installation did before 2.9.0, so an update changes nothing by itself |
+| _Always_ | searches next to the devices you entered — mixed operation |
+| _Never_ | your list alone, no search |
+
+**Every card shows where its device came from:** a small pencil for _entered by hand_, a magnifier for
+_found on the network_. That marker is also what decides whether a device that drops off is searched for
+again — a found device may have moved, a hand-entered one sits at the address you typed.
+
+**Every card can be edited**, found ones included — name, address, and the percent switch. Two things
+are worth knowing:
+
+- Giving a found receiver a **fixed address** in your router and typing it in **moves** the device into
+  your list. From then on it counts as entered by hand and the search leaves it alone. That is the
+  intended path, and it is why the address of a found device is editable at all.
+- **The object id never changes**, whatever you type — what you type becomes the display name. So
+  renaming never costs you the datapoints, their history or your VIS bindings.
+
 ## The network interface setting
 
 This setting decides which network card the **search** leaves through. It does **not** affect the port MusicCast devices push their updates to. If you have several network cards and the search finds nothing, naming the right one here usually fixes it.
