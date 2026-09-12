@@ -48,6 +48,11 @@ search runs at all:
 | _Always_ | searches next to the devices you entered — mixed operation |
 | _Never_ | your list alone, no search |
 
+**A device that was found earlier and is not searched for any more keeps its object tree** (since
+2.9.1): its datapoints and their history stay, they are simply marked offline, and one log line says
+why the device is quiet. Only the delete button on its card removes it for good. Up to 2.9.1 the
+whole tree — recordings and VIS bindings included — vanished as soon as the list got its first entry.
+
 **Every card shows where its device came from:** a small pencil for _entered by hand_, a magnifier for
 _found on the network_. That marker is also what decides whether a device that drops off is searched for
 again — a found device may have moved, a hand-entered one sits at the address you typed.

@@ -62,6 +62,12 @@ Einstellung entscheidet, ob überhaupt gesucht wird:
 | _Immer_ | sucht zusätzlich zu den eingetragenen Geräten — Mischbetrieb |
 | _Nie_ | nur deine Liste, keine Suche |
 
+**Ein gefundenes Gerät, nach dem nicht mehr gesucht wird, behält seinen Objektbaum** (seit 2.9.1):
+seine Datenpunkte bleiben mit ihrer Historie stehen und werden nur als offline gekennzeichnet, und
+eine Zeile im Log sagt, warum das Gerät still ist. Endgültig entfernt es allein der Löschknopf auf
+seiner Karte. Bis 2.9.1 verschwand der ganze Baum samt Aufzeichnungen und VIS-Bindungen, sobald die
+Liste ihren ersten Eintrag bekam.
+
 **Jede Karte zeigt, woher ihr Gerät kommt:** ein kleiner Stift für _von Hand eingetragen_, eine Lupe für
 _im Netzwerk gefunden_. An diesem Marker hängt auch, ob nach einem ausgefallenen Gerät wieder gesucht
 wird — ein gefundenes kann umgezogen sein, ein eingetragenes steht an der Adresse, die du getippt hast.
