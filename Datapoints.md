@@ -48,8 +48,8 @@ use in 90 % of all scripts.
 > a decibel display, its own number scale otherwise, and the range is what that receiver accepts.
 > Zones can differ from each other, because the receiver declares them per zone. If you would rather
 > have 0–100 % (most VIS widgets expect that), switch on **Volume as 0–100 %** — in the add/edit
-> dialog of that receiver's card, where its name and address are; the card then carries a small
-> **0–100 %** badge, so you can see it without opening anything. Then every volume datapoint of it,
+> dialog of that receiver's card, where its name and address are; the card then shows a speaker with a
+> percent sign and the current volume as "42 %", so you can see it without opening anything. Then every volume datapoint of it,
 > in every zone, is a percentage. The switch belongs to the device: one receiver in percent says
 > nothing about the others. (Up to 2.8.0 it was a single instance setting that hit all of them; an
 > upgrade keeps whatever each receiver had.)

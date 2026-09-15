@@ -63,7 +63,7 @@ Seit 2.8.0 trägt `volume` die Skala, die **dein Receiver selbst anzeigt**. Bei 
 Zahlen-Anzeige ist das `0 … 97` ohne Einheit, bei Dezibel-Anzeige etwa `-80,5 … 16,5 dB`. Zonen können
 sich voneinander unterscheiden.
 
-Erwartet dein Widget oder Skript 0–100, schalte in den Instanz-Einstellungen
+Erwartet dein Widget oder Skript 0–100, schalte im Bearbeiten-Dialog der Karte dieses Receivers
 **Lautstärke als 0–100 %** ein. Dann trägt jeder Lautstärke-Datenpunkt in jeder Zone einen
 Prozentwert — der Adapter rechnet in beide Richtungen um.
 

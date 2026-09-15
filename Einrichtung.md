@@ -68,9 +68,11 @@ eine Zeile im Log sagt, warum das Gerät still ist. Endgültig entfernt es allei
 seiner Karte. Bis 2.9.1 verschwand der ganze Baum samt Aufzeichnungen und VIS-Bindungen, sobald die
 Liste ihren ersten Eintrag bekam.
 
-**Jede Karte zeigt, woher ihr Gerät kommt:** ein kleiner Stift für _von Hand eingetragen_, eine Lupe für
-_im Netzwerk gefunden_. An diesem Marker hängt auch, ob nach einem ausgefallenen Gerät wieder gesucht
-wird — ein gefundenes kann umgezogen sein, ein eingetragenes steht an der Adresse, die du getippt hast.
+**Jede Karte zeigt ein Lautsprecher-Symbol** für die Lautstärke: mit eingeschaltetem **Lautstärke als 0–100 %**
+ein Lautsprecher mit Prozentzeichen und darunter die aktuelle Lautstärke der Hauptzone, sonst der Lautsprecher
+allein — so siehst du auf einen Blick, welche Skala die Lautstärke-Datenpunkte eines Receivers tragen. Ob nach
+einem ausgefallenen Gerät wieder gesucht wird, hängt davon ab, woher es kommt — ein gefundenes kann umgezogen
+sein, ein eingetragenes steht an der Adresse, die du getippt hast.
 
 **Jede Karte lässt sich bearbeiten**, auch eine gefundene — Name, Adresse und der Prozent-Schalter. Zwei
 Dinge sind dabei wichtig:
@@ -86,3 +88,7 @@ Dinge sind dabei wichtig:
 Diese Einstellung bestimmt, über welche Netzwerkkarte die **Suche** rausgeht. Sie beeinflusst **nicht**
 den Port, an den MusicCast-Geräte ihre Meldungen schicken. Wenn du mehrere Netzwerkkarten hast und die
 Suche nichts findet, ist das Benennen der richtigen Karte hier meist die Lösung.
+
+Daneben zeigen die Einstellungen den **MusicCast-Ereignisport** (UDP 41100). Er lässt sich nicht ändern —
+das Protokoll legt ihn fest — und steht dort, damit der Admin warnt, wenn eine zweite Instanz auf demselben
+Rechner den Port belegen würde.

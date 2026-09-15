@@ -53,9 +53,10 @@ search runs at all:
 why the device is quiet. Only the delete button on its card removes it for good. Up to 2.9.1 the
 whole tree — recordings and VIS bindings included — vanished as soon as the list got its first entry.
 
-**Every card shows where its device came from:** a small pencil for _entered by hand_, a magnifier for
-_found on the network_. That marker is also what decides whether a device that drops off is searched for
-again — a found device may have moved, a hand-entered one sits at the address you typed.
+**Every card shows a speaker symbol** for the volume: with **Volume as 0–100 %** switched on it is a speaker
+with a percent sign and the main zone's current volume under it, otherwise the plain speaker — so you see at a
+glance which scale a receiver's volume datapoints carry. Whether a device that drops off is searched for again
+depends on where it came from: a found device may have moved, a hand-entered one sits at the address you typed.
 
 **Every card can be edited**, found ones included — name, address, and the percent switch. Two things
 are worth knowing:
@@ -69,3 +70,5 @@ are worth knowing:
 ## The network interface setting
 
 This setting decides which network card the **search** leaves through. It does **not** affect the port MusicCast devices push their updates to. If you have several network cards and the search finds nothing, naming the right one here usually fixes it.
+
+Next to it the settings show the **MusicCast event port** (UDP 41100). It cannot be changed — the protocol fixes it — and it is shown so the Admin warns you when a second instance on the same host would take the port.

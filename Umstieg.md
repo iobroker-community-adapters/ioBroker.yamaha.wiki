@@ -104,7 +104,7 @@ auf. Zwei Änderungen sind es wert, sie zu kennen:
   das, was der Receiver annimmt. Auf einem MusicCast-Receiver mit Zahlen-Anzeige ändert das den Wert:
   wo ein Skript bisher `-39` geschrieben hat, schreibt es jetzt `41,5`. Die Datenpunkte
   `actualVolume`, `actualVolumeMode` und `inputText` fallen weg; `volume` und `input` tragen dieselbe
-  Auskunft. Erwartet dein Widget 0–100, schalte in den Instanz-Einstellungen
+  Auskunft. Erwartet dein Widget 0–100, schalte im Bearbeiten-Dialog der Karte dieses Receivers
   **Lautstärke als 0–100 %** ein.
 
 ## Kommst du nicht weiter?

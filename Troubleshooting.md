@@ -61,7 +61,7 @@ Since 2.8.0 `volume` carries the scale **your receiver itself displays**. On a r
 number display that is `0 … 97` without a unit; with a decibel display it is something like
 `-80.5 … 16.5 dB`. Zones can differ from each other.
 
-If your widget or script expects 0–100, switch on **Volume as 0–100 %** in the instance settings.
+If your widget or script expects 0–100, switch on **Volume as 0–100 %** in the edit dialog of that receiver's card.
 Then every volume datapoint, in every zone, is a percentage — the adapter converts in both
 directions.
 

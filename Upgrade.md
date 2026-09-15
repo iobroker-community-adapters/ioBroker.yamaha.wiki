@@ -102,7 +102,7 @@ Two changes are worth knowing:
   receiver accepts. On a MusicCast receiver set to its number display this changes the value: where a
   script wrote `-39`, it now writes `41.5`. The datapoints `actualVolume`, `actualVolumeMode` and
   `inputText` are gone; `volume` and `input` carry the same information. If your widget expects
-  0–100, switch on **Volume as 0–100 %** in the instance settings.
+  0–100, switch on **Volume as 0–100 %** in the edit dialog of that receiver's card.
 
 ## Still stuck?
 
