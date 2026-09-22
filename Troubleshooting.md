@@ -80,7 +80,7 @@ warning in the log, and the value still goes to the device. The switch is the ac
 If you still have the `musiccast` adapter installed next to this one, both talk to the same device.
 Delete the `musiccast` instance — see [Upgrade](Upgrade).
 
-## "I deleted a device and it came back" (from the version after 2.11.0)
+## "I deleted a device and it came back" (from 2.12.0)
 
 Deleting is final now. The delete button on a card asks first and tells you what goes with the
 device: all of its datapoints, their history and every visualisation binding. A device the network
@@ -95,7 +95,7 @@ one write the admin cannot do without.
 Up to 2.11.0 the delete could indeed come undone: a device you had entered by hand was not put on
 any exclusion list, so the next search found it again. Update, then delete it once more.
 
-## "My receiver got a new IP address" (from the version after 2.11.0)
+## "My receiver got a new IP address" (from 2.12.0)
 
 The adapter knows a receiver by its serial number, not by its address. A found device, and the row
 carried over from the previous adapter (its name is an IP address), follow the receiver to the new

@@ -84,7 +84,7 @@ Lösung.
 Hast du neben diesem noch den `musiccast`-Adapter installiert, sprechen beide dasselbe Gerät an.
 Lösche die `musiccast`-Instanz — siehe [Umstieg](Umstieg).
 
-## „Ich habe ein Gerät gelöscht und es kommt wieder" (ab der Version nach 2.11.0)
+## „Ich habe ein Gerät gelöscht und es kommt wieder" (ab 2.12.0)
 
 Löschen ist jetzt endgültig. Der Löschknopf auf einer Karte fragt zuerst und sagt, was mit dem Gerät
 geht: alle seine Datenpunkte, ihre Historie und jede Visualisierungs-Bindung. Ein per Netzsuche
@@ -101,7 +101,7 @@ der eine Schreibvorgang, ohne den die Admin nicht auskommt.
 Bis 2.11.0 konnte das Löschen tatsächlich rückgängig gehen: ein von Hand eingetragenes Gerät kam auf
 keine Ausschlussliste, die nächste Suche fand es wieder. Aktualisieren, dann noch einmal löschen.
 
-## „Mein Receiver hat eine neue IP-Adresse" (ab der Version nach 2.11.0)
+## „Mein Receiver hat eine neue IP-Adresse" (ab 2.12.0)
 
 Der Adapter kennt einen Receiver an seiner Seriennummer, nicht an seiner Adresse. Ein gefundenes
 Gerät und die aus dem Vorgänger-Adapter übernommene Zeile (ihr Name ist eine IP-Adresse) folgen dem
