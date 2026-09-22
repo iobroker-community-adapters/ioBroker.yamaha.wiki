@@ -23,8 +23,6 @@
 
 ## Von yamaha 0.5.x
 
-Version 0.5.4 ist von Juni 2024. Seitdem wurde der Objektbaum dreimal neu gebaut.
-
 ### Worauf du dich einstellen musst
 
 **Jeder Datenpunkt hat einen neuen Pfad.** Skripte, VIS-Bindungen, Alexa-/Google-Verknüpfungen und

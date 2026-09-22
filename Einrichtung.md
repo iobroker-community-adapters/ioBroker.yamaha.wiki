@@ -16,8 +16,7 @@ wenn du verstehen willst, warum der erste Start eine Weile dauert.
 2. **Alle drei Protokolle werden parallel versucht** — YNCA, MusicCast und XML. Was antwortet, wird
    genutzt; ein Protokoll, das stumm bleibt, taucht einfach nicht auf.
 3. **Das Gerät wird gefragt, was es kann.** Das ist der Teil, der bei einem Receiver Zeit kostet: der
-   Adapter fragt Funktion für Funktion, in dem Tempo, das die Yamaha-Spezifikation verlangt (zehn
-   Anfragen pro Sekunde). Rechne beim Erstkontakt mit etwa **30 Sekunden**.
+   Adapter fragt Funktion für Funktion. Rechne beim Erstkontakt mit etwa **einer halben Minute**.
 4. **Das Ergebnis wird je Gerät gemerkt.** Der nächste Start nutzt es und ist schnell. Das Gedächtnis
    wirft sich von selbst weg, wenn sich Modell oder Firmware ändern — oder wenn ein Adapter-Update
    die Fragerei selbst ändert.
@@ -45,34 +44,31 @@ Ein Receiver von vor etwa 2010 antwortet auf keine Netzwerksuche und **muss** mi
 von Hand eingetragen werden. Dasselbe gilt immer dann, wenn das Gerät in einem anderen Netzsegment
 sitzt als ioBroker, denn die Suche überschreitet keine Subnetz-Grenzen.
 
-Gib dem Receiver eine **feste Adresse** im Router. Der Adapter erkennt ein Gerät an seiner Identität
-statt an seiner Adresse und folgt ihm bei einem Wechsel — aber nur, solange der Adapter läuft. Ein
-Gerät, das umzieht während der Adapter steht, wird erst von der nächsten Netzwerksuche eingefangen.
+Gib einem von Hand eingetragenen Receiver eine **feste Adresse** im Router — einer getippten Adresse
+kann der Adapter nicht folgen. Ein gefundenes Gerät erkennt er an seiner Seriennummer und folgt ihm,
+wenn sich seine Adresse ändert.
 
-## Von Hand eingetragene und gefundene Geräte nebeneinander (seit 2.9.0)
+## Von Hand eingetragene und gefundene Geräte nebeneinander
 
-Beide Speicher laufen zusammen. Bis 2.9.0 **war** die Geräteliste der Schalter: ein einziger Eintrag
-darin hat die Netzwerksuche für die ganze Instanz beendet — jedes vorher gefundene Gerät fiel aus dem
-Lauf, und sein Objektbaum ging mit. Die laufende Menge ist jetzt die Vereinigung beider, und eine
-Einstellung entscheidet, ob überhaupt gesucht wird:
+Beide laufen zusammen: die laufende Menge ist die Vereinigung deiner Liste und der Geräte, die die Suche
+gefunden hat, und eine Einstellung entscheidet, ob überhaupt gesucht wird:
 
 | **Netzsuche nach Geräten** | Was passiert |
 |---|---|
-| _Automatisch (solange die Liste leer ist)_ — die Vorgabe | sucht, solange du nichts eingetragen hast; genau so lief jede Anlage vor 2.9.0, ein Update ändert also von sich aus nichts |
+| _Automatisch (solange die Liste leer ist)_ — die Vorgabe | sucht, solange du nichts eingetragen hast; eine Liste, die nur die aus dem alten Adapter übernommene Zeile enthält, gilt als leer |
 | _Immer_ | sucht zusätzlich zu den eingetragenen Geräten — Mischbetrieb |
 | _Nie_ | nur deine Liste, keine Suche |
 
-**Ein gefundenes Gerät, nach dem nicht mehr gesucht wird, behält seinen Objektbaum** (seit 2.9.1):
-seine Datenpunkte bleiben mit ihrer Historie stehen und werden nur als offline gekennzeichnet, und
-eine Zeile im Log sagt, warum das Gerät still ist. Endgültig entfernt es allein der Löschknopf auf
-seiner Karte. Bis 2.9.1 verschwand der ganze Baum samt Aufzeichnungen und VIS-Bindungen, sobald die
-Liste ihren ersten Eintrag bekam.
+**Ein gefundenes Gerät, nach dem nicht mehr gesucht wird, behält seinen Objektbaum**: seine Datenpunkte
+bleiben mit ihrer Historie stehen und werden nur als offline gekennzeichnet, und eine Zeile im Log sagt,
+warum das Gerät still ist. Endgültig entfernt es allein der Löschknopf auf seiner Karte — was Löschen
+tut und wie ein Gerät wieder zugelassen wird, steht in der [Fehlersuche](Fehlersuche).
+
+## Die Gerätekarten
 
 **Jede Karte zeigt ein Lautsprecher-Symbol** für die Lautstärke: mit eingeschaltetem **Lautstärke als 0–100 %**
 ein Lautsprecher mit Prozentzeichen und darunter die aktuelle Lautstärke der Hauptzone, sonst der Lautsprecher
-allein — so siehst du auf einen Blick, welche Skala die Lautstärke-Datenpunkte eines Receivers tragen. Ob nach
-einem ausgefallenen Gerät wieder gesucht wird, hängt davon ab, woher es kommt — ein gefundenes kann umgezogen
-sein, ein eingetragenes steht an der Adresse, die du getippt hast.
+allein — so siehst du auf einen Blick, welche Skala die Lautstärke-Datenpunkte eines Receivers tragen.
 
 **Jede Karte lässt sich bearbeiten**, auch eine gefundene — Name, Adresse und der Prozent-Schalter. Zwei
 Dinge sind dabei wichtig:
@@ -85,10 +81,7 @@ Dinge sind dabei wichtig:
 
 ## Die Einstellung „Netzwerkschnittstelle"
 
-Diese Einstellung bestimmt, über welche Netzwerkkarte die **Suche** rausgeht. Sie beeinflusst **nicht**
-den Port, an den MusicCast-Geräte ihre Meldungen schicken. Wenn du mehrere Netzwerkkarten hast und die
-Suche nichts findet, ist das Benennen der richtigen Karte hier meist die Lösung.
-
-Daneben zeigen die Einstellungen den **MusicCast-Ereignisport** (UDP 41100). Er lässt sich nicht ändern —
-das Protokoll legt ihn fest — und steht dort, damit der Admin warnt, wenn eine zweite Instanz auf demselben
-Rechner den Port belegen würde.
+Diese Einstellung bestimmt, über welche Netzwerkkarte die **Suche** rausgeht. Wenn du mehrere
+Netzwerkkarten hast und die Suche nichts findet, ist das Benennen der richtigen Karte hier meist die
+Lösung. Der daneben angezeigte MusicCast-Ereignisport ist vom Protokoll festgelegt und lässt sich nicht
+ändern.

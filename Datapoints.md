@@ -10,8 +10,8 @@ or if you want to know what a folder is for.
 ## How the tree is built
 
 Every receiver becomes **one device node**. Below it sit themed folders. A fully equipped AV receiver
-with three zones ends up at roughly 230 datapoints — a soundbar at a fraction of that, because the
-adapter creates **only what the device confirms it can do**.
+with three zones gets a large tree, a soundbar a small one, because the adapter creates **only what
+the device confirms it can do**.
 
 ```
 yamaha.0.<your receiver>
@@ -32,8 +32,8 @@ What is device-wide (party mode, master power, the MusicCast group) sits directl
 
 ## The amplifier core — always there
 
-Six datapoints, directly under the device node. These exist on every device and are the ones you will
-use in 90 % of all scripts.
+Six datapoints, directly under the device node. These exist on every device and are the ones most
+scripts use.
 
 | Datapoint | What it does |
 |---|---|
@@ -51,8 +51,7 @@ use in 90 % of all scripts.
 > dialog of that receiver's card, where its name and address are; the card then shows a speaker with a
 > percent sign and the current volume as "42 %", so you can see it without opening anything. Then every volume datapoint of it,
 > in every zone, is a percentage. The switch belongs to the device: one receiver in percent says
-> nothing about the others. (Up to 2.8.0 it was a single instance setting that hit all of them; an
-> upgrade keeps whatever each receiver had.)
+> nothing about the others.
 
 ## `info` — what the adapter knows about the device
 

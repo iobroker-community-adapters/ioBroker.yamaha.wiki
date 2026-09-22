@@ -10,8 +10,8 @@ oder wissen willst, wofür ein Ordner da ist.
 ## Wie der Baum aufgebaut ist
 
 Jeder Receiver wird **ein Geräte-Knoten**. Darunter liegen thematische Ordner. Ein voll ausgestatteter
-AV-Receiver mit drei Zonen landet bei rund 230 Datenpunkten — eine Soundbar bei einem Bruchteil
-davon, weil der Adapter **nur anlegt, was das Gerät bestätigt**.
+AV-Receiver mit drei Zonen bekommt einen großen Baum, eine Soundbar einen kleinen, weil der Adapter
+**nur anlegt, was das Gerät bestätigt**.
 
 ```
 yamaha.0.<dein Receiver>
@@ -33,8 +33,8 @@ in `multiroom`.
 
 ## Der Verstärker-Kern — immer vorhanden
 
-Sechs Datenpunkte, direkt unter dem Geräte-Knoten. Die gibt es auf jedem Gerät, und sie sind die, die
-du in 90 % aller Skripte brauchst.
+Sechs Datenpunkte, direkt unter dem Geräte-Knoten. Die gibt es auf jedem Gerät, und die brauchen die
+meisten Skripte.
 
 | Datenpunkt | Was er macht |
 |---|---|
@@ -52,8 +52,7 @@ du in 90 % aller Skripte brauchst.
 > im Anlegen-/Bearbeiten-Dialog der Karte dieses Receivers, dort wo auch Name und Adresse stehen; die
 > Karte zeigt dann einen Lautsprecher mit Prozentzeichen und die aktuelle Lautstärke als „42 %", du siehst es also ohne etwas zu öffnen. Dann
 > trägt jeder Lautstärke-Datenpunkt dieses Receivers in jeder Zone einen Prozentwert. Der Schalter
-> gehört dem Gerät: dass ein Receiver Prozent zeigt, sagt nichts über die anderen. (Bis 2.8.0 war es
-> eine einzelne Instanz-Einstellung für alle; ein Update behält für jeden Receiver, was er hatte.)
+> gehört dem Gerät: dass ein Receiver Prozent zeigt, sagt nichts über die anderen.
 
 ## `info` — was der Adapter über das Gerät weiß
 

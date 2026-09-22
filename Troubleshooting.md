@@ -17,9 +17,8 @@ that announce themselves at all.
 4. **Is it reachable at all?** Ping the receiver from the ioBroker host. If that fails, it is a
    network problem, not an adapter problem.
 
-Give every receiver a **fixed address** in your router. The adapter recognises a device by its
-identity and follows an address change while it is running — but a device that moves while the
-adapter is stopped is only picked up by the next search.
+Give a receiver you enter by hand a **fixed address** in your router — the adapter cannot follow a
+typed address. A found device is recognised by its serial number and followed when its address changes.
 
 ## "Half of my receiver is missing"
 
@@ -57,7 +56,7 @@ questioning itself — the update dialog tells you when that happens.
 
 ## "The volume value is not what I expect"
 
-Since 2.8.0 `volume` carries the scale **your receiver itself displays**. On a receiver set to its
+`volume` carries the scale **your receiver itself displays**. On a receiver set to its
 number display that is `0 … 97` without a unit; with a decibel display it is something like
 `-80.5 … 16.5 dB`. Zones can differ from each other.
 
@@ -80,39 +79,26 @@ warning in the log, and the value still goes to the device. The switch is the ac
 If you still have the `musiccast` adapter installed next to this one, both talk to the same device.
 Delete the `musiccast` instance — see [Upgrade](Upgrade).
 
-## "I deleted a device and it came back" (from 2.12.0)
+## "I deleted a device and it came back"
 
-Deleting is final now. The delete button on a card asks first and tells you what goes with the
+Deleting is final. The delete button on a card asks first and tells you what goes with the
 device: all of its datapoints, their history and every visualisation binding. A device the network
 search found is then on the exclusion list — no search adds it again until you let it back in:
 
 - **+ Add** it by its IP address, or
 - open **Excluded devices…** above the device list, tick it, and the next search takes it back.
 
-A device you entered by hand disappears from the list with a restart of the instance — that is the
-one write the admin cannot do without.
+A device you entered by hand disappears from the list with a restart of the instance.
 
-Up to 2.11.0 the delete could indeed come undone: a device you had entered by hand was not put on
-any exclusion list, so the next search found it again. Update, then delete it once more.
-
-## "My receiver got a new IP address" (from 2.12.0)
+## "My receiver got a new IP address"
 
 The adapter knows a receiver by its serial number, not by its address. A found device, and the row
 carried over from the previous adapter (its name is an IP address), follow the receiver to the new
-address on their own — usually within seconds, because a receiver announces itself on the network
-when it comes up, and at the latest by the search a lost connection triggers (about 20 seconds).
-The objects stay where they are.
+address on their own, usually within seconds. The objects stay where they are.
 
 A device you entered by hand stays at the address you typed. When the search sees it answering
 somewhere else, the log says so once (`… answers at 192.168.1.20 now, the device table says
 192.168.1.10`) — edit the card and enter the new address.
-
-The listener for those announcements uses UDP port 1900, shared with every other UPnP service on
-the ioBroker machine. If it cannot use the port, one warning says `SSDP listener unavailable`, and
-the adapter falls back to finding address changes through its periodic search only.
-
-Up to 2.11.0 an address change was noticed only after the last protocol gave up (up to 15 minutes
-on a MusicCast receiver) plus a five-minute pause, and never for a device from the device table.
 
 ## Getting help
 

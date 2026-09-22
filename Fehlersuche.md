@@ -19,9 +19,9 @@ sich überhaupt melden.
 4. **Ist er überhaupt erreichbar?** Ping den Receiver vom ioBroker-Host aus. Scheitert das, ist es
    ein Netzwerk-Problem und kein Adapter-Problem.
 
-Gib jedem Receiver eine **feste Adresse** im Router. Der Adapter erkennt ein Gerät an seiner Identität
-und folgt einem Adresswechsel, solange er läuft — ein Gerät, das umzieht während der Adapter steht,
-wird erst von der nächsten Suche wieder eingefangen.
+Gib einem von Hand eingetragenen Receiver eine **feste Adresse** im Router — einer getippten Adresse
+kann der Adapter nicht folgen. Ein gefundenes Gerät erkennt er an seiner Seriennummer und folgt ihm,
+wenn sich seine Adresse ändert.
 
 ## „Mir fehlt die Hälfte meines Receivers"
 
@@ -59,7 +59,7 @@ Neu gefragt wird, wenn sich Modell oder Firmware ändern oder ein Adapter-Update
 
 ## „Der Lautstärke-Wert ist nicht der, den ich erwarte"
 
-Seit 2.8.0 trägt `volume` die Skala, die **dein Receiver selbst anzeigt**. Bei einem Receiver mit
+`volume` trägt die Skala, die **dein Receiver selbst anzeigt**. Bei einem Receiver mit
 Zahlen-Anzeige ist das `0 … 97` ohne Einheit, bei Dezibel-Anzeige etwa `-80,5 … 16,5 dB`. Zonen können
 sich voneinander unterscheiden.
 
@@ -84,9 +84,9 @@ Lösung.
 Hast du neben diesem noch den `musiccast`-Adapter installiert, sprechen beide dasselbe Gerät an.
 Lösche die `musiccast`-Instanz — siehe [Umstieg](Umstieg).
 
-## „Ich habe ein Gerät gelöscht und es kommt wieder" (ab 2.12.0)
+## „Ich habe ein Gerät gelöscht und es kommt wieder"
 
-Löschen ist jetzt endgültig. Der Löschknopf auf einer Karte fragt zuerst und sagt, was mit dem Gerät
+Löschen ist endgültig. Der Löschknopf auf einer Karte fragt zuerst und sagt, was mit dem Gerät
 geht: alle seine Datenpunkte, ihre Historie und jede Visualisierungs-Bindung. Ein per Netzsuche
 gefundenes Gerät steht danach auf der Ausschlussliste — keine Suche nimmt es wieder auf, bis du es
 wieder zulässt:
@@ -95,31 +95,18 @@ wieder zulässt:
 - **Ausgeschlossene Geräte…** über der Geräteliste öffnen, anhaken, und die nächste Suche nimmt es
   wieder auf.
 
-Ein von Hand eingetragenes Gerät verschwindet mit einem Neustart der Instanz aus der Liste — das ist
-der eine Schreibvorgang, ohne den die Admin nicht auskommt.
+Ein von Hand eingetragenes Gerät verschwindet mit einem Neustart der Instanz aus der Liste.
 
-Bis 2.11.0 konnte das Löschen tatsächlich rückgängig gehen: ein von Hand eingetragenes Gerät kam auf
-keine Ausschlussliste, die nächste Suche fand es wieder. Aktualisieren, dann noch einmal löschen.
-
-## „Mein Receiver hat eine neue IP-Adresse" (ab 2.12.0)
+## „Mein Receiver hat eine neue IP-Adresse"
 
 Der Adapter kennt einen Receiver an seiner Seriennummer, nicht an seiner Adresse. Ein gefundenes
 Gerät und die aus dem Vorgänger-Adapter übernommene Zeile (ihr Name ist eine IP-Adresse) folgen dem
-Receiver von selbst an die neue Adresse — meist innerhalb von Sekunden, weil ein Receiver sich beim
-Start im Netz meldet, spätestens durch die Suche, die ein Verbindungsabriss auslöst (etwa 20
-Sekunden). Die Objekte bleiben, wo sie sind.
+Receiver von selbst an die neue Adresse, meist innerhalb von Sekunden. Die Objekte bleiben, wo sie
+sind.
 
 Ein von Hand eingetragenes Gerät bleibt an der getippten Adresse. Sieht die Suche es woanders
 antworten, sagt das Log es einmal (`… answers at 192.168.1.20 now, the device table says
 192.168.1.10`) — Karte bearbeiten und die neue Adresse eintragen.
-
-Der Hörer für diese Meldungen nutzt den UDP-Port 1900, geteilt mit jedem anderen UPnP-Dienst auf dem
-ioBroker-Rechner. Kann er den Port nicht nutzen, steht eine Warnung `SSDP listener unavailable` im
-Log, und der Adapter findet Adresswechsel nur noch über seine periodische Suche.
-
-Bis 2.11.0 fiel ein Adresswechsel erst auf, wenn das letzte Protokoll aufgegeben hatte (bei einem
-MusicCast-Receiver bis zu 15 Minuten) plus fünf Minuten Pause — und für ein Gerät aus der
-Gerätetabelle nie.
 
 ## Hilfe bekommen
 

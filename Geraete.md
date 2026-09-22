@@ -31,7 +31,7 @@ Gerät bestätigt**. Ein paar Fälle, die regelmäßig Fragen auslösen:
   Eingang, Sleep und Szenennamen — mehr nicht, auf keinem Modell.
 - **Eingänge.** Das Auswahlmenü enthält die Liste, die dein Receiver meldet, nicht einen Katalog von
   allem, was Yamaha je ausgeliefert hat. Buchsen, die du am Gerät umbenannt hast, erscheinen unter
-  **deinem** Namen (seit 2.7.2); geschrieben wird darunter weiter der Protokollwert, damit Skripte
+  **deinem** Namen; geschrieben wird darunter weiter der Protokollwert, damit Skripte
   nicht brechen.
 - **Klangprogramme.** Dasselbe Prinzip — die Liste kommt vom Gerät.
 - **Tuner.** DAB, FM, AM und HD Radio sind getrennte Fähigkeiten. Ein Gerät ohne DAB hat keinen

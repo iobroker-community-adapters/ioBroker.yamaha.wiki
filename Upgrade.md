@@ -22,8 +22,6 @@
 
 ## Coming from yamaha 0.5.x
 
-Version 0.5.4 is from June 2024. Since then the object tree was rebuilt three times.
-
 ### What you have to expect
 
 **Every datapoint has a new path.** Scripts, VIS bindings, Alexa/Google links and history recordings
