@@ -80,6 +80,40 @@ warning in the log, and the value still goes to the device. The switch is the ac
 If you still have the `musiccast` adapter installed next to this one, both talk to the same device.
 Delete the `musiccast` instance — see [Upgrade](Upgrade).
 
+## "I deleted a device and it came back" (from the version after 2.11.0)
+
+Deleting is final now. The delete button on a card asks first and tells you what goes with the
+device: all of its datapoints, their history and every visualisation binding. A device the network
+search found is then on the exclusion list — no search adds it again until you let it back in:
+
+- **+ Add** it by its IP address, or
+- open **Excluded devices…** above the device list, tick it, and the next search takes it back.
+
+A device you entered by hand disappears from the list with a restart of the instance — that is the
+one write the admin cannot do without.
+
+Up to 2.11.0 the delete could indeed come undone: a device you had entered by hand was not put on
+any exclusion list, so the next search found it again. Update, then delete it once more.
+
+## "My receiver got a new IP address" (from the version after 2.11.0)
+
+The adapter knows a receiver by its serial number, not by its address. A found device, and the row
+carried over from the previous adapter (its name is an IP address), follow the receiver to the new
+address on their own — usually within seconds, because a receiver announces itself on the network
+when it comes up, and at the latest by the search a lost connection triggers (about 20 seconds).
+The objects stay where they are.
+
+A device you entered by hand stays at the address you typed. When the search sees it answering
+somewhere else, the log says so once (`… answers at 192.168.1.20 now, the device table says
+192.168.1.10`) — edit the card and enter the new address.
+
+The listener for those announcements uses UDP port 1900, shared with every other UPnP service on
+the ioBroker machine. If it cannot use the port, one warning says `SSDP listener unavailable`, and
+the adapter falls back to finding address changes through its periodic search only.
+
+Up to 2.11.0 an address change was noticed only after the last protocol gave up (up to 15 minutes
+on a MusicCast receiver) plus a five-minute pause, and never for a device from the device table.
+
 ## Getting help
 
 [Open an issue](https://github.com/iobroker-community-adapters/ioBroker.yamaha/issues) and always
