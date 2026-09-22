@@ -12,7 +12,7 @@ behind it.
 
 ## Yamaha built three control paths over fifteen years
 
-Every one of them still exists in devices out there, and they can different amounts:
+Every one of them still exists in devices out there, and they can do different amounts:
 
 | | **XML** | **YNCA** | **MusicCast** |
 |---|---|---|---|
