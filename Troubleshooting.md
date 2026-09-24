@@ -41,6 +41,11 @@ Look at `info.transports.*` again:
 
 - **`ynca` or `yxc` is `true`:** the device reports changes by itself, values should be immediate. If
   they are not, look in the ioBroker log for connection losses.
+- **The log says "MusicCast events are not arriving":** the device changed something and its report
+  never reached ioBroker — typically another MusicCast program on the same machine, or ioBroker in a
+  container that does not let the reports in. The adapter then asks the device regularly and reads
+  every write back, so values arrive late, not wrong. "MusicCast events arrive again" in the log means
+  the instant reports are back.
 - **only `xml` is `true`:** this generation has to be polled. The **XML query interval** in the
   instance settings sets how often (default 60 seconds). Lower it if you want faster reaction — but
   the device is being asked every time.
@@ -56,9 +61,9 @@ questioning itself — the update dialog tells you when that happens.
 
 ## "The volume value is not what I expect"
 
-`volume` carries the scale **your receiver itself displays**. On a receiver set to its
-number display that is `0 … 97` without a unit; with a decibel display it is something like
-`-80.5 … 16.5 dB`. Zones can differ from each other.
+`volume` carries the scale **your receiver itself displays**: a plain number without a unit on a
+receiver that counts in its own steps, decibels on one with a decibel display. The range is the one
+that receiver declares, and zones can differ from each other.
 
 If your widget or script expects 0–100, switch on **Volume as 0–100 %** in the edit dialog of that receiver's card.
 Then every volume datapoint, in every zone, is a percentage — the adapter converts in both
@@ -66,6 +71,13 @@ directions.
 
 Note that a minimum/maximum on an ioBroker datapoint does **not** block a write. It only produces a
 warning in the log, and the value still goes to the device. The switch is the actual solution.
+
+## "The log says: device refused …"
+
+The receiver itself rejected exactly that command — a value outside what it accepts, or a function
+it does not offer in its current state (standby, another input, another zone). The datapoint shows
+the device's own value again. A MusicCast device names its reason, for example `Guarded` for "not
+possible in the current state".
 
 ## "A zone does not react"
 

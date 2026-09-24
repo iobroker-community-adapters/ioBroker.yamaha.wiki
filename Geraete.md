@@ -16,11 +16,11 @@ fehlt.
 | Klasse | Beispiele | Protokolle | Was du bekommst |
 |---|---|---|---|
 | **AV-Receiver** | RX-V, RX-A, RX-S, TSR, HTR, CX-A | YNCA, ab ca. 2015 auch MusicCast | alles: Zonen, Surround, HDMI, Szenen, Tuner, Medien |
-| **Stereo-Receiver / Verstärker** | R-N, WXA, WXC, A-S | MusicCast, ältere YNCA | kein Surround, kein HDMI — diese Datenpunkte erscheinen gar nicht erst |
-| **Funk-Lautsprecher** | MusicCast 20/50, WX, ISX | MusicCast | Wiedergabe, Tuner, Multiroom; eine Zone |
+| **Stereo-Receiver / Verstärker** | R-N, WXA, WXC, A-S, NP, XDA | MusicCast, ältere YNCA | kein Surround, kein HDMI — diese Datenpunkte erscheinen gar nicht erst |
+| **Funk-Lautsprecher** | MusicCast 20/50, WX, ISX | MusicCast | Wiedergabe, Multiroom, einen Tuner nur, wo das Modell einen hat (z. B. ISX); eine Zone |
 | **Soundbar** | YSP, YAS, ATS, SR-B | MusicCast | Wiedergabe, Klangprogramme; eine Zone |
 | **CD-Receiver / Netzwerkplayer** | CRX, MCR, CD-NT | MusicCast | Wiedergabe samt CD-Laufwerk |
-| **Receiver vor ca. 2010** | RX-V ab etwa 2008 | XML | Ein/Aus, Lautstärke, Eingang, Klangprogramm; ein älterer Dialekt mit weniger Detail |
+| **Receiver vor ca. 2010** | RX-V ab etwa 2008 | XML | Ein/Aus, Lautstärke, Eingang, Klangprogramm, das Menü der Netzwerkquellen; ein älterer Dialekt mit weniger Detail |
 
 ## Warum der Receiver deines Nachbarn andere Datenpunkte hat
 
@@ -30,9 +30,10 @@ Gerät bestätigt**. Ein paar Fälle, die regelmäßig Fragen auslösen:
 - **Zonen.** Zone 2, 3 und 4 erscheinen nur, wenn das Gerät für sie antwortet. Zone 4 ist Power,
   Eingang, Sleep und Szenennamen — mehr nicht, auf keinem Modell.
 - **Eingänge.** Das Auswahlmenü enthält die Liste, die dein Receiver meldet, nicht einen Katalog von
-  allem, was Yamaha je ausgeliefert hat. Buchsen, die du am Gerät umbenannt hast, erscheinen unter
-  **deinem** Namen; geschrieben wird darunter weiter der Protokollwert, damit Skripte
-  nicht brechen.
+  allem, was Yamaha je ausgeliefert hat. Buchsen, die du am Gerät oder in der MusicCast-App
+  umbenannt hast, erscheinen unter **deinem** Namen — auch eine spätere Umbenennung, bei der
+  nächsten Verbindung; geschrieben wird darunter weiter der Protokollwert, damit Skripte nicht
+  brechen. Der Name des Geräts selbst folgt der App genauso.
 - **Klangprogramme.** Dasselbe Prinzip — die Liste kommt vom Gerät.
 - **Tuner.** DAB, FM, AM und HD Radio sind getrennte Fähigkeiten. Ein Gerät ohne DAB hat keinen
   Ordner `tuner.dab`.

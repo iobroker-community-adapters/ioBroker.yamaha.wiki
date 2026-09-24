@@ -23,7 +23,7 @@ Every one of them still exists in devices out there, and they can do different a
 | Tuner (FM/AM) | limited | ✅ | ✅ |
 | DAB | — | ✅ | ✅ |
 | What is playing (artist, album, cover) | — | limited | ✅ |
-| Browsing the media menu | — | ✅ | ✅ |
+| Browsing the media menu | ✅ | ✅ | ✅ |
 | CD drive | — | — | ✅ |
 | Multiroom groups | — | — | ✅ |
 | Reports changes by itself | — | ✅ | ✅ |
@@ -40,6 +40,14 @@ it best, and a value you write is sent over the one that can actually set it.
 
 That is why a MusicCast AV receiver gives you the most: YNCA brings the control base, MusicCast adds
 media, tuner detail and multiroom on top.
+
+## When one of them stops answering
+
+If one protocol drops while the others keep running, a surviving protocol takes over every
+datapoint it can serve **the same way** — same type, same unit, same values — so power, volume or an
+HDMI output keep working. Datapoints only the dropped protocol can serve correctly (for example an
+input list in another spelling) wait for it; a value written to them in the meantime is not sent.
+When the protocol returns, everything goes back to the one that serves it best.
 
 ## Which ones are active at your device?
 

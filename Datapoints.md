@@ -39,7 +39,7 @@ scripts use.
 |---|---|
 | `power` | on / off |
 | `volume` | how loud, **in the scale your receiver itself shows** — see the box below |
-| `mute` | muted yes/no |
+| `mute` | muted yes/no — also yes while the receiver only lowers the sound (−20 / −40 dB) |
 | `input` | the source; the dropdown carries the names **you** gave the sockets on the device |
 | `soundProgram` | the sound program / DSP mode |
 | `sleep` | sleep timer in minutes |
@@ -53,6 +53,9 @@ scripts use.
 > in every zone, is a percentage. The switch belongs to the device: one receiver in percent says
 > nothing about the others.
 
+A value you write is confirmed (`ack`) once the device reports it back. If the device refuses it,
+the datapoint shows the device's own value again and the log says why.
+
 ## `info` — what the adapter knows about the device
 
 `info.model`, `info.firmware`, `info.ip`, `info.connection` (is the device reachable) and
@@ -64,31 +67,39 @@ scripts use.
 whether that is the tuner, Spotify, a server or the CD drive. You do not have to look in a different
 place per source.
 
-- **Now playing:** `player.artist`, `player.album`, `player.track`, `player.albumArt`,
-  `player.source`
-- **Transport:** `player.playback` (play/pause/stop), `player.next`, `player.previous`,
+- **Now playing:** `player.artist`, `player.album`, `player.track`, `player.albumArt` (the web
+  address of the cover), `player.source`
+- **Transport:** `player.playback` (play/pause/stop), `player.next`, `player.prev`,
   `player.repeat`, `player.shuffle`
 - **Times:** `player.elapsedTime` and `player.totalTime` as **numbers in seconds** (for widgets),
   `player.elapsedTimeText` and `player.totalTimeText` as readable text (`1:23`)
 - **Browsing:** `player.browse.*` mirrors the device's media menu — eight visible lines,
   `selectLine` acts like OK on the remote, `path` walks a whole path like
-  `Bookmarks>Radio Paradise` in one write
-- **Per source:** `player.netPlayer.*` (favourites, recent, playlists), `player.cd.*` (the drive),
+  `Bookmarks>Radio Paradise` in one write; on MusicCast devices `playLine` plays a whole folder
+  (an album, a playlist) where the device allows it
+- **Per source:** `player.netPlayer.*` (favourites, recent, playlists, and `playError` /
+  `playMessage` — the device's own report why something did not play), `player.cd.*` (the drive),
   `player.bluetooth.*` (pairing), `player.airplay.*`
 
 ## `tuner` — radio
 
 One band, one frequency, one preset for AM, FM and DAB: `tuner.band`, `tuner.frequency` (always in
 kHz), `tuner.preset`, plus `tuner.presetUp` / `presetDown` / `presetSave` and `tuner.presets` as a
-JSON list. RDS texts sit in `tuner.rdsService` / `rdsText` / `rdsProgramType`. Genuinely DAB-specific
-detail (service, ensemble, DLS, quality, scan) is under `tuner.dab.*`.
+JSON list. RDS texts sit in `tuner.rdsService` / `rdsText` / `rdsTextB` / `rdsProgramType` — only
+those the tuner actually delivers. Genuinely DAB-specific detail (service, ensemble, DLS, quality,
+scan) is under `tuner.dab.*`, with `tuner.dab.serviceUp` / `serviceDown` to step through the
+services. On DAB the frequency cannot be written; a write shows the current value again.
 
 ## `sound` — tone and processing
 
-Tone controls (`sound.bass`, `sound.treble`, `sound.subwooferTrim`, `sound.balance`), the equalizer
-under `sound.equalizer.*`, processing switches (`sound.direct`, `sound.pureDirect`, `sound.enhancer`,
-`sound.extraBass`, `sound.adaptiveDrc`, `sound.clearVoice`, `sound.surroundDecoder`) and — on
-MusicCast devices — the current audio signal under `sound.signal.*` (format, bitrate, sample rate).
+Tone controls (`sound.bass`, `sound.treble`, `sound.subwooferTrim`, `sound.balance`, and
+`sound.toneMode` where the device switches between automatic and manual tone), the equalizer under
+`sound.equalizer.*`, dialogue (`sound.dialogueLevel`, `sound.dialogueLift`), processing switches
+(`sound.direct`, `sound.pureDirect`, `sound.enhancer`, `sound.extraBass`, `sound.adaptiveDrc`,
+`sound.clearVoice`, `sound.surroundDecoder`, `sound.surround3d`), the MusicCast Link settings
+(`sound.linkControl`, `linkAudioDelay`, `linkAudioQuality`) and — on MusicCast devices — the current
+audio signal under `sound.signal.*` (format, bitrate, sample rate). Each of them is writable where
+the device declares a way to set it.
 
 ## `multiroom` — zones and groups
 
@@ -96,8 +107,13 @@ MusicCast devices — the current audio signal under `sound.signal.*` (format, b
   Zone 4 is deliberately thin — power, input, sleep and scene names is all any model offers there.
 - **All zones at once:** `multiroom.masterPower`, `multiroom.party`, `multiroom.partyVolumeUp` /
   `Down`
-- **MusicCast group:** `multiroom.group.*` — role (server/client), name, linked devices,
-  `linkDevice` and `leave` to build and break groups
+- **Zone B:** `multiroom.zoneB.*` on receivers with a second speaker zone, including
+  `volumeSync` where the device offers it
+- **MusicCast group:** `multiroom.group.*` — role (server, client or none, as the group really is),
+  name (writable), `status` (building, working, deleting), linked devices, `linkDevice`
+  and `leave` to build and break groups. Linking switches the joining zone to MusicCast Link; a group
+  can take a few minutes to build, `status` says when it works. A client zone that switches away from
+  MusicCast Link leaves the group.
 
 ## The smaller folders
 
@@ -106,7 +122,7 @@ MusicCast devices — the current audio signal under `sound.signal.*` (format, b
 | `scene` | `scene.recall` (writable by number or title) and `scene.list` as JSON with every slot |
 | `hdmi` | the HDMI outputs and standby-through |
 | `remote` | `remote.cursor` and `remote.menu` — the on-screen remote: up, down, left, right, select, return, home |
-| `advanced` | setup-level values: `advanced.maxVolume`, `advanced.inputNames.*`, speaker settings, auto power standby |
+| `advanced` | setup-level values: `advanced.maxVolume`, `advanced.inputNames.*`, speaker settings (`advanced.speakers.*`, speaker A/B, pattern), `advanced.irSensor`, `advanced.displayBrightness`, auto power standby |
 
 ## Switching whole groups off
 

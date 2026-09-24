@@ -13,18 +13,18 @@ Read on if you want to know what your device class can do, or why a datapoint yo
 | Class | Examples | Protocols | What you get |
 |---|---|---|---|
 | **AV receiver** | RX-V, RX-A, RX-S, TSR, HTR, CX-A | YNCA, from ~2015 also MusicCast | the full set: zones, surround, HDMI, scenes, tuner, media |
-| **Stereo receiver / amplifier** | R-N, WXA, WXC, A-S | MusicCast, older ones YNCA | no surround and no HDMI — those datapoints simply do not appear |
-| **Wireless speaker** | MusicCast 20/50, WX, ISX | MusicCast | playback, tuner, multiroom; one zone |
+| **Stereo receiver / amplifier** | R-N, WXA, WXC, A-S, NP, XDA | MusicCast, older ones YNCA | no surround and no HDMI — those datapoints simply do not appear |
+| **Wireless speaker** | MusicCast 20/50, WX, ISX | MusicCast | playback, multiroom, a tuner only where the model has one (e.g. ISX); one zone |
 | **Soundbar** | YSP, YAS, ATS, SR-B | MusicCast | playback, sound programs; one zone |
 | **CD receiver / network player** | CRX, MCR, CD-NT | MusicCast | playback including the CD drive |
-| **Receiver before ~2010** | RX-V from about 2008 | XML | power, volume, input, sound program; an older dialect with less detail |
+| **Receiver before ~2010** | RX-V from about 2008 | XML | power, volume, input, sound program, the menu of the network sources; an older dialect with less detail |
 
 ## Why your neighbour's receiver has other datapoints
 
 Two receivers of the same age can differ, because the adapter creates **only what the device confirms**. A few examples that regularly cause questions:
 
 - **Zones.** Zone 2, 3 and 4 only appear if the device answers for them. Zone 4 is power, input, sleep and scene names — nothing else, on any model.
-- **Inputs.** The dropdown contains the list your receiver declares, not a catalogue of everything Yamaha ever shipped. Sockets you renamed on the device show up under **your** name; the value written underneath stays the protocol value, so scripts keep working.
+- **Inputs.** The dropdown contains the list your receiver declares, not a catalogue of everything Yamaha ever shipped. Sockets you renamed on the device or in the MusicCast app show up under **your** name — a later rename too, at the next connection; the value written underneath stays the protocol value, so scripts keep working. The device's own name follows the app the same way.
 - **Sound programs.** Same principle — the list comes from the device.
 - **Tuner.** DAB, FM, AM and HD Radio are separate abilities. A device without DAB has no `tuner.dab` folder.
 

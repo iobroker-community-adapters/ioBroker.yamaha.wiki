@@ -44,6 +44,11 @@ Sieh wieder auf `info.transports.*`:
 
 - **`ynca` oder `yxc` ist `true`:** das Gerät meldet Änderungen von selbst, Werte sollten sofort da
   sein. Wenn nicht, schau im ioBroker-Log nach Verbindungsabbrüchen.
+- **Das Log sagt „MusicCast events are not arriving“:** das Gerät hat etwas geändert, und seine
+  Meldung ist nie bei ioBroker angekommen — meist ein weiteres MusicCast-Programm auf demselben
+  Rechner oder ioBroker in einem Container, der die Meldungen nicht hereinlässt. Der Adapter fragt das
+  Gerät dann regelmäßig ab und liest jeden Schreibvorgang zurück; Werte kommen also verspätet, nicht
+  falsch. „MusicCast events arrive again“ im Log heißt: die sofortigen Meldungen sind zurück.
 - **nur `xml` ist `true`:** diese Generation muss abgefragt werden. Das **XML-Abfrageintervall** in
   den Instanz-Einstellungen bestimmt wie oft (Vorgabe 60 Sekunden). Verkleinere es, wenn du schnellere
   Reaktion willst — jedes Mal wird das Gerät aber auch wirklich gefragt.
@@ -59,9 +64,9 @@ Neu gefragt wird, wenn sich Modell oder Firmware ändern oder ein Adapter-Update
 
 ## „Der Lautstärke-Wert ist nicht der, den ich erwarte"
 
-`volume` trägt die Skala, die **dein Receiver selbst anzeigt**. Bei einem Receiver mit
-Zahlen-Anzeige ist das `0 … 97` ohne Einheit, bei Dezibel-Anzeige etwa `-80,5 … 16,5 dB`. Zonen können
-sich voneinander unterscheiden.
+`volume` trägt die Skala, die **dein Receiver selbst anzeigt**: eine Zahl ohne Einheit bei einem
+Receiver, der in eigenen Schritten zählt, Dezibel bei einem mit Dezibel-Anzeige. Der Bereich ist der,
+den dieser Receiver meldet, und Zonen können sich voneinander unterscheiden.
 
 Erwartet dein Widget oder Skript 0–100, schalte im Bearbeiten-Dialog der Karte dieses Receivers
 **Lautstärke als 0–100 %** ein. Dann trägt jeder Lautstärke-Datenpunkt in jeder Zone einen
@@ -70,6 +75,13 @@ Prozentwert — der Adapter rechnet in beide Richtungen um.
 Beachte: ein Minimum/Maximum an einem ioBroker-Datenpunkt **blockiert keinen Schreibvorgang**. Es
 erzeugt nur eine Warnung im Log, der Wert geht trotzdem ans Gerät. Der Schalter ist die eigentliche
 Lösung.
+
+## „Im Log steht: device refused …"
+
+Der Receiver selbst hat genau diesen Befehl abgelehnt — ein Wert außerhalb dessen, was er annimmt,
+oder eine Funktion, die er im jetzigen Zustand nicht anbietet (Bereitschaft, anderer Eingang, andere
+Zone). Der Datenpunkt zeigt wieder den Wert des Geräts. Ein MusicCast-Gerät nennt seinen Grund, zum
+Beispiel `Guarded` für „im jetzigen Zustand nicht möglich“.
 
 ## „Eine Zone reagiert nicht"
 

@@ -40,7 +40,7 @@ meisten Skripte.
 |---|---|
 | `power` | ein / aus |
 | `volume` | wie laut, **in der Skala, die dein Receiver selbst anzeigt** — siehe Kasten unten |
-| `mute` | stumm ja/nein |
+| `mute` | stumm ja/nein — auch ja, solange der Receiver nur leiser stellt (−20 / −40 dB) |
 | `input` | die Quelle; das Auswahlmenü trägt die Namen, die **du** den Buchsen am Gerät gegeben hast |
 | `soundProgram` | das Klangprogramm / der DSP-Modus |
 | `sleep` | Einschlaf-Timer in Minuten |
@@ -54,6 +54,9 @@ meisten Skripte.
 > trägt jeder Lautstärke-Datenpunkt dieses Receivers in jeder Zone einen Prozentwert. Der Schalter
 > gehört dem Gerät: dass ein Receiver Prozent zeigt, sagt nichts über die anderen.
 
+Ein Wert, den du schreibst, wird bestätigt (`ack`), sobald das Gerät ihn zurückmeldet. Lehnt das
+Gerät ihn ab, zeigt der Datenpunkt wieder den Wert des Geräts, und das Log sagt, warum.
+
 ## `info` — was der Adapter über das Gerät weiß
 
 `info.model`, `info.firmware`, `info.ip`, `info.connection` (ist das Gerät erreichbar) und
@@ -65,32 +68,40 @@ meisten Skripte.
 **Ein Block je Zone**, und er beschreibt immer das, was diese Zone gerade hört — egal ob das der
 Tuner, Spotify, ein Server oder das CD-Laufwerk ist. Du musst nicht je Quelle woanders nachsehen.
 
-- **Läuft gerade:** `player.artist`, `player.album`, `player.track`, `player.albumArt`,
-  `player.source`
-- **Transport:** `player.playback` (Play/Pause/Stop), `player.next`, `player.previous`,
+- **Läuft gerade:** `player.artist`, `player.album`, `player.track`, `player.albumArt` (die
+  Webadresse des Titelbilds), `player.source`
+- **Transport:** `player.playback` (Play/Pause/Stop), `player.next`, `player.prev`,
   `player.repeat`, `player.shuffle`
 - **Zeiten:** `player.elapsedTime` und `player.totalTime` als **Zahl in Sekunden** (für Widgets),
   `player.elapsedTimeText` und `player.totalTimeText` als lesbarer Text (`1:23`)
 - **Blättern:** `player.browse.*` spiegelt das Medien-Menü des Geräts — acht sichtbare Zeilen,
   `selectLine` wirkt wie OK auf der Fernbedienung, `path` läuft mit einem Schreibvorgang einen ganzen
-  Pfad ab, z. B. `Bookmarks>Radio Paradise`
-- **Je Quelle:** `player.netPlayer.*` (Favoriten, zuletzt gehört, Playlisten), `player.cd.*` (das
+  Pfad ab, z. B. `Bookmarks>Radio Paradise`; auf MusicCast-Geräten spielt `playLine` einen ganzen
+  Ordner ab (ein Album, eine Playlist), wo das Gerät es erlaubt
+- **Je Quelle:** `player.netPlayer.*` (Favoriten, zuletzt gehört, Playlisten, dazu `playError` /
+  `playMessage` — die eigene Meldung des Geräts, warum etwas nicht spielt), `player.cd.*` (das
   Laufwerk), `player.bluetooth.*` (Kopplung), `player.airplay.*`
 
 ## `tuner` — Radio
 
 Ein Band, eine Frequenz, ein Preset für AM, FM und DAB: `tuner.band`, `tuner.frequency` (immer in
 kHz), `tuner.preset`, dazu `tuner.presetUp` / `presetDown` / `presetSave` und `tuner.presets` als
-JSON-Liste. Die RDS-Texte stehen in `tuner.rdsService` / `rdsText` / `rdsProgramType`. Was wirklich
-DAB-spezifisch ist (Service, Ensemble, DLS, Qualität, Suchlauf), liegt unter `tuner.dab.*`.
+JSON-Liste. Die RDS-Texte stehen in `tuner.rdsService` / `rdsText` / `rdsTextB` / `rdsProgramType` —
+nur die, die der Tuner wirklich liefert. Was wirklich DAB-spezifisch ist (Service, Ensemble, DLS,
+Qualität, Suchlauf), liegt unter `tuner.dab.*`, mit `tuner.dab.serviceUp` / `serviceDown` zum
+Weiterschalten der Services. Bei DAB lässt sich die Frequenz nicht schreiben; ein Schreibversuch
+zeigt wieder den aktuellen Wert.
 
 ## `sound` — Klang und Verarbeitung
 
-Klangregelung (`sound.bass`, `sound.treble`, `sound.subwooferTrim`, `sound.balance`), der Equalizer
-unter `sound.equalizer.*`, die Verarbeitungs-Schalter (`sound.direct`, `sound.pureDirect`,
-`sound.enhancer`, `sound.extraBass`, `sound.adaptiveDrc`, `sound.clearVoice`,
-`sound.surroundDecoder`) und — auf MusicCast-Geräten — das aktuelle Audio-Signal unter
-`sound.signal.*` (Format, Bitrate, Abtastrate).
+Klangregelung (`sound.bass`, `sound.treble`, `sound.subwooferTrim`, `sound.balance`, dazu
+`sound.toneMode`, wo das Gerät zwischen automatischem und manuellem Klang umschaltet), der Equalizer
+unter `sound.equalizer.*`, Dialog (`sound.dialogueLevel`, `sound.dialogueLift`), die
+Verarbeitungs-Schalter (`sound.direct`, `sound.pureDirect`, `sound.enhancer`, `sound.extraBass`,
+`sound.adaptiveDrc`, `sound.clearVoice`, `sound.surroundDecoder`, `sound.surround3d`), die
+MusicCast-Link-Einstellungen (`sound.linkControl`, `linkAudioDelay`, `linkAudioQuality`) und — auf
+MusicCast-Geräten — das aktuelle Audio-Signal unter `sound.signal.*` (Format, Bitrate, Abtastrate).
+Beschreibbar ist jeder davon, wo das Gerät einen Weg zum Setzen meldet.
 
 ## `multiroom` — Zonen und Gruppen
 
@@ -99,8 +110,13 @@ unter `sound.equalizer.*`, die Verarbeitungs-Schalter (`sound.direct`, `sound.pu
   irgendein Modell dort anbietet.
 - **Alle Zonen auf einmal:** `multiroom.masterPower`, `multiroom.party`, `multiroom.partyVolumeUp` /
   `Down`
-- **MusicCast-Gruppe:** `multiroom.group.*` — Rolle (Server/Client), Name, verbundene Geräte,
-  `linkDevice` und `leave` zum Bilden und Auflösen von Gruppen
+- **Zone B:** `multiroom.zoneB.*` auf Receivern mit einer zweiten Lautsprecher-Zone, samt
+  `volumeSync`, wo das Gerät es anbietet
+- **MusicCast-Gruppe:** `multiroom.group.*` — Rolle (Server, Client oder keine, so wie die Gruppe
+  wirklich ist), Name (beschreibbar), `status` (baut auf, läuft, löst auf), verbundene
+  Geräte, `linkDevice` und `leave` zum Bilden und Auflösen von Gruppen. Beim Verbinden wird die
+  beitretende Zone auf MusicCast Link geschaltet; der Aufbau kann ein paar Minuten dauern, `status`
+  sagt, wann die Gruppe läuft. Eine Client-Zone, die von MusicCast Link wegschaltet, verlässt die Gruppe.
 
 ## Die kleineren Ordner
 
@@ -109,7 +125,7 @@ unter `sound.equalizer.*`, die Verarbeitungs-Schalter (`sound.direct`, `sound.pu
 | `scene` | `scene.recall` (beschreibbar per Nummer oder Titel) und `scene.list` als JSON mit allen Plätzen |
 | `hdmi` | die HDMI-Ausgänge und Standby-Through |
 | `remote` | `remote.cursor` und `remote.menu` — die Bildschirm-Fernbedienung: hoch, runter, links, rechts, OK, zurück, Home |
-| `advanced` | Werte der Setup-Ebene: `advanced.maxVolume`, `advanced.inputNames.*`, Lautsprecher-Einstellungen, Auto-Standby |
+| `advanced` | Werte der Setup-Ebene: `advanced.maxVolume`, `advanced.inputNames.*`, Lautsprecher-Einstellungen (`advanced.speakers.*`, Lautsprecher A/B, Muster), `advanced.irSensor`, `advanced.displayBrightness`, Auto-Standby |
 
 ## Ganze Gruppen abschalten
 

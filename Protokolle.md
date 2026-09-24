@@ -23,7 +23,7 @@ Jeden davon gibt es noch in Geräten da draußen, und sie können unterschiedlic
 | Tuner (FM/AM) | eingeschränkt | ✅ | ✅ |
 | DAB | — | ✅ | ✅ |
 | Was gerade läuft (Interpret, Album, Cover) | — | eingeschränkt | ✅ |
-| Im Medien-Menü blättern | — | ✅ | ✅ |
+| Im Medien-Menü blättern | ✅ | ✅ | ✅ |
 | CD-Laufwerk | — | — | ✅ |
 | Multiroom-Gruppen | — | — | ✅ |
 | Meldet Änderungen von selbst | — | ✅ | ✅ |
@@ -41,6 +41,15 @@ kann.
 
 Deshalb bekommst du bei einem MusicCast-AV-Receiver am meisten: YNCA liefert die Steuer-Basis,
 MusicCast legt Medien, Tuner-Details und Multiroom obendrauf.
+
+## Wenn eines davon nicht mehr antwortet
+
+Fällt ein Protokoll aus, während die anderen weiterlaufen, übernimmt ein verbliebenes jeden
+Datenpunkt, den es **gleich** bedienen kann — gleicher Typ, gleiche Einheit, gleiche Werte —, damit
+Ein/Aus, Lautstärke oder ein HDMI-Ausgang weiter funktionieren. Datenpunkte, die nur das ausgefallene
+Protokoll richtig bedient (zum Beispiel eine Eingangsliste in anderer Schreibweise), warten auf es;
+ein Wert, den du in der Zeit schreibst, wird nicht gesendet. Kommt das Protokoll zurück, geht alles
+wieder an das, das es am besten bedient.
 
 ## Welche sind bei deinem Gerät aktiv?
 
