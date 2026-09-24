@@ -35,7 +35,9 @@ sagen dasselbe wie diese Seite.
 
 **Deine IP-Adresse wird übernommen.** Der alte Adapter hatte ein Gerät in den Einstellungen, der neue
 hat eine Geräteliste. Die Adresse wandert beim ersten Start von selbst hinüber — du musst sie nicht
-neu eintragen.
+neu eintragen. Diese Zeile gilt als übernommen, nicht als getippt: der Adapter folgt dem Receiver zu
+einer neuen Adresse und lässt die Netzsuche für ihn an. Soll deine Liste allein bestimmen, stell die
+Netzsuche auf **Nie**; der Löschknopf auf der Karte entfernt das Gerät endgültig.
 
 **Die alten Datenpunkte werden gelöscht, nicht liegen gelassen.** Der Ordner `system`, die flachen
 Ordner `zone2`/`zone3`/`zone4` und alles darunter verschwinden beim ersten Start. Der Adapter lässt

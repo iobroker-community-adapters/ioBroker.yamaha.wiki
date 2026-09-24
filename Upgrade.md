@@ -34,7 +34,9 @@ same thing this page does.
 
 **Your IP address is carried over.** The old adapter had one device in its settings; the new one has
 a device list. The address moves across by itself on the first start — you do not have to type it in
-again.
+again. That row counts as carried over, not as typed: the adapter follows the receiver to a new address
+and keeps the network search on for it. If you want your list alone in charge, set the network search
+to **Never**; deleting the device on its card removes it for good.
 
 **The old datapoints are deleted, not left behind.** The `system` folder, the flat `zone2`/`zone3`/
 `zone4` folders and everything under them disappear on the first start. The adapter does not leave
