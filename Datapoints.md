@@ -75,10 +75,10 @@ place per source.
   `player.elapsedTimeText` and `player.totalTimeText` as readable text (`1:23`)
 - **Browsing:** `player.browse.*` mirrors the device's media menu — eight visible lines,
   `selectLine` acts like OK on the remote, `path` walks a whole path like
-  `Bookmarks>Radio Paradise` in one write; on MusicCast devices `playLine` plays a whole folder
+  `Bookmarks>Radio Paradise` in one write; on MusicCast devices `player.browse.playLine` plays a whole folder
   (an album, a playlist) where the device allows it
-- **Per source:** `player.netPlayer.*` (favourites, recent, playlists, and `playError` /
-  `playMessage` — the device's own report why something did not play), `player.cd.*` (the drive),
+- **Per source:** `player.netPlayer.*` (favourites, recent, playlists, and `player.netPlayer.playError` /
+  `player.netPlayer.playMessage` — the device's own report why something did not play), `player.cd.*` (the drive),
   `player.bluetooth.*` (pairing), `player.airplay.*`
 
 ## `tuner` — radio
@@ -87,7 +87,7 @@ One band, one frequency, one preset for AM, FM and DAB: `tuner.band`, `tuner.fre
 kHz), `tuner.preset`, plus `tuner.presetUp` / `presetDown` / `presetSave` and `tuner.presets` as a
 JSON list. RDS texts sit in `tuner.rdsService` / `rdsText` / `rdsTextB` / `rdsProgramType` — only
 those the tuner actually delivers. Genuinely DAB-specific detail (service, ensemble, DLS, quality,
-scan) is under `tuner.dab.*`, with `tuner.dab.serviceUp` / `serviceDown` to step through the
+scan) is under `tuner.dab.*`, with `tuner.dab.serviceUp` / `tuner.dab.serviceDown` to step through the
 services. On DAB the frequency cannot be written; a write shows the current value again.
 
 ## `sound` — tone and processing
@@ -110,7 +110,7 @@ the device declares a way to set it.
 - **Zone B:** `multiroom.zoneB.*` on receivers with a second speaker zone, including
   `volumeSync` where the device offers it
 - **MusicCast group:** `multiroom.group.*` — role (server, client or none, as the group really is),
-  name (writable), `status` (building, working, deleting), linked devices, `linkDevice`
+  name (writable), `multiroom.group.status` (building, working, deleting), linked devices, `linkDevice`
   and `leave` to build and break groups. Linking switches the joining zone to MusicCast Link; a group
   can take a few minutes to build, `status` says when it works. A client zone that switches away from
   MusicCast Link leaves the group.

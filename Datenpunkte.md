@@ -76,10 +76,10 @@ Tuner, Spotify, ein Server oder das CD-Laufwerk ist. Du musst nicht je Quelle wo
   `player.elapsedTimeText` und `player.totalTimeText` als lesbarer Text (`1:23`)
 - **Blättern:** `player.browse.*` spiegelt das Medien-Menü des Geräts — acht sichtbare Zeilen,
   `selectLine` wirkt wie OK auf der Fernbedienung, `path` läuft mit einem Schreibvorgang einen ganzen
-  Pfad ab, z. B. `Bookmarks>Radio Paradise`; auf MusicCast-Geräten spielt `playLine` einen ganzen
+  Pfad ab, z. B. `Bookmarks>Radio Paradise`; auf MusicCast-Geräten spielt `player.browse.playLine` einen ganzen
   Ordner ab (ein Album, eine Playlist), wo das Gerät es erlaubt
-- **Je Quelle:** `player.netPlayer.*` (Favoriten, zuletzt gehört, Playlisten, dazu `playError` /
-  `playMessage` — die eigene Meldung des Geräts, warum etwas nicht spielt), `player.cd.*` (das
+- **Je Quelle:** `player.netPlayer.*` (Favoriten, zuletzt gehört, Playlisten, dazu `player.netPlayer.playError` /
+  `player.netPlayer.playMessage` — die eigene Meldung des Geräts, warum etwas nicht spielt), `player.cd.*` (das
   Laufwerk), `player.bluetooth.*` (Kopplung), `player.airplay.*`
 
 ## `tuner` — Radio
@@ -88,7 +88,7 @@ Ein Band, eine Frequenz, ein Preset für AM, FM und DAB: `tuner.band`, `tuner.fr
 kHz), `tuner.preset`, dazu `tuner.presetUp` / `presetDown` / `presetSave` und `tuner.presets` als
 JSON-Liste. Die RDS-Texte stehen in `tuner.rdsService` / `rdsText` / `rdsTextB` / `rdsProgramType` —
 nur die, die der Tuner wirklich liefert. Was wirklich DAB-spezifisch ist (Service, Ensemble, DLS,
-Qualität, Suchlauf), liegt unter `tuner.dab.*`, mit `tuner.dab.serviceUp` / `serviceDown` zum
+Qualität, Suchlauf), liegt unter `tuner.dab.*`, mit `tuner.dab.serviceUp` / `tuner.dab.serviceDown` zum
 Weiterschalten der Services. Bei DAB lässt sich die Frequenz nicht schreiben; ein Schreibversuch
 zeigt wieder den aktuellen Wert.
 
@@ -113,7 +113,7 @@ Beschreibbar ist jeder davon, wo das Gerät einen Weg zum Setzen meldet.
 - **Zone B:** `multiroom.zoneB.*` auf Receivern mit einer zweiten Lautsprecher-Zone, samt
   `volumeSync`, wo das Gerät es anbietet
 - **MusicCast-Gruppe:** `multiroom.group.*` — Rolle (Server, Client oder keine, so wie die Gruppe
-  wirklich ist), Name (beschreibbar), `status` (baut auf, läuft, löst auf), verbundene
+  wirklich ist), Name (beschreibbar), `multiroom.group.status` (baut auf, läuft, löst auf), verbundene
   Geräte, `linkDevice` und `leave` zum Bilden und Auflösen von Gruppen. Beim Verbinden wird die
   beitretende Zone auf MusicCast Link geschaltet; der Aufbau kann ein paar Minuten dauern, `status`
   sagt, wann die Gruppe läuft. Eine Client-Zone, die von MusicCast Link wegschaltet, verlässt die Gruppe.
