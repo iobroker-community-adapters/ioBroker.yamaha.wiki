@@ -45,6 +45,9 @@ meisten Skripte.
 | `soundProgram` | das Klangprogramm / der DSP-Modus |
 | `sleep` | Einschlaf-Timer in Minuten |
 
+Ein Receiver mit dem YNCA-Protokoll trägt dazu `zoneName`: den eigenen Namen der Zone, wie der Receiver
+ihn speichert. Schreiben benennt die Zone am Gerät selbst um, höchstens 9 Zeichen.
+
 > **Zu `volume`:** der Datenpunkt trägt das, was der Receiver anzeigt — Dezibel bei einem Receiver mit
 > Dezibel-Anzeige, sonst seine eigene Zahlen-Skala, und der Bereich ist das, was dieser Receiver
 > annimmt. Zonen können sich voneinander unterscheiden, weil der Receiver sie je Zone meldet. Willst

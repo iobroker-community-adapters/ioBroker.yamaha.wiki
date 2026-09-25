@@ -44,6 +44,9 @@ scripts use.
 | `soundProgram` | the sound program / DSP mode |
 | `sleep` | sleep timer in minutes |
 
+A receiver with the YNCA protocol also carries `zoneName`: the zone's own name as the receiver stores
+it. Writing it renames the zone on the device itself, up to 9 characters.
+
 > **About `volume`:** the datapoint carries what the receiver displays — decibels on a receiver with
 > a decibel display, its own number scale otherwise, and the range is what that receiver accepts.
 > Zones can differ from each other, because the receiver declares them per zone. If you would rather
