@@ -14,7 +14,7 @@ AV-Receiver mit drei Zonen bekommt einen großen Baum, eine Soundbar einen klein
 **nur anlegt, was das Gerät bestätigt**.
 
 ```
-yamaha.0.<dein Receiver>
+yamaha.0.<Modell>-<Ende der Seriennummer>   z. B. yamaha.0.rx-v6a-1a2b
 ├── power · volume · mute · input · soundProgram · sleep      ← der Verstärker-Kern
 ├── info.*          Modell, Firmware, IP, Verbindung, Protokolle
 ├── player.*        was läuft, Transport, Blättern, Quellen

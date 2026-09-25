@@ -63,8 +63,10 @@ are worth knowing:
 - Giving a found receiver a **fixed address** in your router and typing it in **moves** the device into
   your list. From then on it counts as entered by hand and the search leaves it alone. That is the
   intended path, and it is why the address of a found device is editable at all.
-- **The object id never changes**, whatever you type — what you type becomes the display name. So
-  renaming never costs you the datapoints, their history or your VIS bindings.
+- **The object id is the device's model and the end of its serial number** (`rx-v6a-1a2b`), and it
+  never changes, whatever you type — what you type becomes the display name. So renaming never costs
+  you the datapoints, their history or your VIS bindings. Two devices of the same model get two ids;
+  a device that reports no serial number is known by its model (`rx-v473`, `rx-v473-2`).
 
 ## The network interface setting
 

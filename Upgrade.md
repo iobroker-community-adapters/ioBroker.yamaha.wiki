@@ -28,9 +28,9 @@
 that point at the old paths stop working. This is not a bug you can configure away — the old tree is
 gone.
 
-**You will see four dialogs in a row.** The adapter announces every tree change since your version:
-one for 1.0.0, one for 2.0.0, one for 2.2.0 and one for 2.8.0. Confirm all four. They tell you the
-same thing this page does.
+**You will see five dialogs in a row.** The adapter announces every tree change since your version:
+one for 1.0.0, one for 2.0.0, one for 2.2.0, one for 2.8.0 and one for 3.0.0. Confirm all five. They
+tell you the same thing this page does.
 
 **Your IP address is carried over.** The old adapter had one device in its settings; the new one has
 a device list. The address moves across by itself on the first start — you do not have to type it in
@@ -94,7 +94,7 @@ touches the other one — you do the move yourself.
 ## Coming from 1.x or 2.x
 
 Update normally. The adapter announces each tree change with a dialog and cleans up behind itself.
-Two changes are worth knowing:
+Three changes are worth knowing:
 
 - **2.2.0** — `player.elapsedTime` and `player.totalTime` became numbers in seconds. The readable
   form (`1:23`) moved to `player.elapsedTimeText` and `player.totalTimeText`.
@@ -103,6 +103,12 @@ Two changes are worth knowing:
   script wrote `-39`, it now writes `41.5`. The datapoints `actualVolume`, `actualVolumeMode` and
   `inputText` are gone; `volume` and `input` carry the same information. If your widget expects
   0–100, switch on **Volume as 0–100 %** in the edit dialog of that receiver's card.
+- **3.0.0** — every device gets a new object id once: its model and the end of its serial number,
+  for example `yamaha.0.rx-v6a-1a2b` instead of `yamaha.0.Yamaha_RX-V6a` or `yamaha.0.B_ro`. The
+  adapter moves the whole tree by itself — values, recording settings, rooms, functions and aliases
+  go along, and recorded history continues in its old series. A device that is switched off during
+  the update moves at the next start after it has answered; the log names every move. Scripts, VIS
+  views and other adapters that use the old ids need the new ones.
 
 ## Still stuck?
 

@@ -29,9 +29,9 @@
 Aufzeichnungen, die auf die alten Pfade zeigen, funktionieren nicht mehr. Das ist kein Fehler, den
 man wegkonfigurieren kann — der alte Baum ist weg.
 
-**Du bekommst vier Dialoge hintereinander.** Der Adapter meldet jede Baum-Änderung seit deiner
-Version: eine für 1.0.0, eine für 2.0.0, eine für 2.2.0 und eine für 2.8.0. Bestätige alle vier. Sie
-sagen dasselbe wie diese Seite.
+**Du bekommst fünf Dialoge hintereinander.** Der Adapter meldet jede Baum-Änderung seit deiner
+Version: eine für 1.0.0, eine für 2.0.0, eine für 2.2.0, eine für 2.8.0 und eine für 3.0.0. Bestätige
+alle fünf. Sie sagen dasselbe wie diese Seite.
 
 **Deine IP-Adresse wird übernommen.** Der alte Adapter hatte ein Gerät in den Einstellungen, der neue
 hat eine Geräteliste. Die Adresse wandert beim ersten Start von selbst hinüber — du musst sie nicht
@@ -96,7 +96,7 @@ fasst den anderen nie an — den Umzug machst du selbst.
 ## Von 1.x oder 2.x
 
 Ganz normal updaten. Der Adapter meldet jede Baum-Änderung mit einem Dialog und räumt hinter sich
-auf. Zwei Änderungen sind es wert, sie zu kennen:
+auf. Drei Änderungen sind es wert, sie zu kennen:
 
 - **2.2.0** — `player.elapsedTime` und `player.totalTime` wurden Zahlen in Sekunden. Die lesbare Form
   (`1:23`) steht seither in `player.elapsedTimeText` und `player.totalTimeText`.
@@ -106,6 +106,13 @@ auf. Zwei Änderungen sind es wert, sie zu kennen:
   `actualVolume`, `actualVolumeMode` und `inputText` fallen weg; `volume` und `input` tragen dieselbe
   Auskunft. Erwartet dein Widget 0–100, schalte im Bearbeiten-Dialog der Karte dieses Receivers
   **Lautstärke als 0–100 %** ein.
+- **3.0.0** — jedes Gerät bekommt einmalig eine neue Objekt-Id: sein Modell und das Ende seiner
+  Seriennummer, zum Beispiel `yamaha.0.rx-v6a-1a2b` statt `yamaha.0.Yamaha_RX-V6a` oder
+  `yamaha.0.B_ro`. Der Adapter zieht den ganzen Baum selbst um — Werte, Aufzeichnungs-Einstellungen,
+  Räume, Funktionen und Aliase gehen mit, aufgezeichnete Verläufe laufen in ihrer bisherigen Reihe
+  weiter. Ein Gerät, das beim Update aus ist, zieht beim nächsten Start um, nachdem es geantwortet
+  hat; das Log nennt jeden Umzug. Skripte, VIS-Ansichten und andere Adapter, die die alten Ids
+  verwenden, brauchen die neuen.
 
 ## Kommst du nicht weiter?
 

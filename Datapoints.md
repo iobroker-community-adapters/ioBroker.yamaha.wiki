@@ -14,7 +14,7 @@ with three zones gets a large tree, a soundbar a small one, because the adapter 
 the device confirms it can do**.
 
 ```
-yamaha.0.<your receiver>
+yamaha.0.<model>-<end of serial>          e.g. yamaha.0.rx-v6a-1a2b
 ├── power · volume · mute · input · soundProgram · sleep      ← the amplifier core
 ├── info.*          model, firmware, IP, connection, protocols
 ├── player.*        what is playing, transport, browsing, sources

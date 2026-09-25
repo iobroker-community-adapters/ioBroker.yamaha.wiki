@@ -76,8 +76,10 @@ Dinge sind dabei wichtig:
 - Gibst du einem gefundenen Receiver im Router eine **feste Adresse** und trägst sie ein, **wandert** das
   Gerät in deine Liste. Ab da gilt es als von Hand eingetragen und die Suche lässt es in Ruhe. Das ist
   der vorgesehene Weg — und der Grund, warum die Adresse eines gefundenen Geräts überhaupt änderbar ist.
-- **Die Objekt-Id ändert sich nie**, egal was du tippst — was du tippst, wird der Anzeigename. Umbenennen
-  kostet dich also nie die Datenpunkte, ihre Historie oder deine VIS-Bindungen.
+- **Die Objekt-Id ist das Modell des Geräts und das Ende seiner Seriennummer** (`rx-v6a-1a2b`), und sie
+  ändert sich nie, egal was du tippst — was du tippst, wird der Anzeigename. Umbenennen kostet dich also
+  nie die Datenpunkte, ihre Historie oder deine VIS-Bindungen. Zwei Geräte desselben Modells bekommen
+  zwei Ids; ein Gerät, das keine Seriennummer meldet, heißt nach seinem Modell (`rx-v473`, `rx-v473-2`).
 
 ## Die Einstellung „Netzwerkschnittstelle"
 
