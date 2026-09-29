@@ -1,6 +1,6 @@
 [English](Upgrade) | **Deutsch**
 
-# Umstieg auf Version 2.x
+# Umstieg
 
 > ### ⚠️ Zuerst lesen, wenn du auch den `musiccast`-Adapter nutzt
 >
@@ -17,7 +17,7 @@
 |---|---|
 | `yamaha` 0.5.x (der alte Adapter) | [Von yamaha 0.5.x](#von-yamaha-05x) |
 | `musiccast` | [Von musiccast](#von-musiccast) |
-| `yamaha` 1.x oder 2.x | [Von 1.x oder 2.x](#von-1x-oder-2x) |
+| `yamaha` 1.x, 2.x oder 3.0 | [Von 1.x, 2.x oder 3.0](#von-1x-2x-oder-30) |
 
 ---
 
@@ -93,10 +93,10 @@ fasst den anderen nie an — den Umzug machst du selbst.
 4. **Lösche die `musiccast`-Instanz.** Nicht vor diesem Schritt, damit du vergleichen kannst — aber
    lass sie nicht dauerhaft laufen: zwei Adapter an einem Gerät kommen sich in die Quere.
 
-## Von 1.x oder 2.x
+## Von 1.x, 2.x oder 3.0
 
 Ganz normal updaten. Der Adapter meldet jede Baum-Änderung mit einem Dialog und räumt hinter sich
-auf. Drei Änderungen sind es wert, sie zu kennen:
+auf. Vier Änderungen sind es wert, sie zu kennen:
 
 - **2.2.0** — `player.elapsedTime` und `player.totalTime` wurden Zahlen in Sekunden. Die lesbare Form
   (`1:23`) steht seither in `player.elapsedTimeText` und `player.totalTimeText`.
@@ -112,7 +112,12 @@ auf. Drei Änderungen sind es wert, sie zu kennen:
   Räume, Funktionen und Aliase gehen mit, aufgezeichnete Verläufe laufen in ihrer bisherigen Reihe
   weiter. Ein Gerät, das beim Update aus ist, zieht beim nächsten Start um, nachdem es geantwortet
   hat; das Log nennt jeden Umzug. Skripte, VIS-Ansichten und andere Adapter, die die alten Ids
-  verwenden, brauchen die neuen.
+  verwenden, brauchen die neuen. Danach nicht auf 2.x zurückgehen: 2.x leitet die Id wieder aus dem
+  Namen ab, ein gefundenes Gerät und eine vom alten Adapter übernommene Zeile bekämen einen zweiten,
+  leeren Baum neben dem umgezogenen.
+- **3.1.0** — `player.playback` folgt dem ioBroker-Standard: `0` Pause, `1` Play, `2` Stop (bis 3.0:
+  `0` Play, `1` Stop, `2` Pause). Ein Skript, das die Zahl vergleicht, braucht die neuen Codes; eines,
+  das `player.play` / `pause` / `stop` drückt, ist nicht betroffen.
 
 ## Kommst du nicht weiter?
 

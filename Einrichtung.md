@@ -48,38 +48,14 @@ Gib einem von Hand eingetragenen Receiver eine **feste Adresse** im Router — e
 kann der Adapter nicht folgen. Ein gefundenes Gerät erkennt er an seiner Seriennummer und folgt ihm,
 wenn sich seine Adresse ändert.
 
-## Von Hand eingetragene und gefundene Geräte nebeneinander
+## Gefundene Geräte, eingetragene Geräte und die Karten
 
-Beide laufen zusammen: die laufende Menge ist die Vereinigung deiner Liste und der Geräte, die die Suche
-gefunden hat, und eine Einstellung entscheidet, ob überhaupt gesucht wird:
-
-| **Netzsuche nach Geräten** | Was passiert |
-|---|---|
-| _Automatisch (solange die Liste leer ist)_ — die Vorgabe | sucht, solange du nichts eingetragen hast; eine Liste, die nur die aus dem alten Adapter übernommene Zeile enthält, gilt als leer |
-| _Immer_ | sucht zusätzlich zu den eingetragenen Geräten — Mischbetrieb |
-| _Nie_ | nur deine Liste, keine Suche |
-
-**Ein gefundenes Gerät, nach dem nicht mehr gesucht wird, behält seinen Objektbaum**: seine Datenpunkte
-bleiben mit ihrer Historie stehen und werden nur als offline gekennzeichnet, und eine Zeile im Log sagt,
-warum das Gerät still ist. Endgültig entfernt es allein der Löschknopf auf seiner Karte — was Löschen
-tut und wie ein Gerät wieder zugelassen wird, steht in der [Fehlersuche](Fehlersuche).
-
-## Die Gerätekarten
-
-**Jede Karte zeigt ein Lautsprecher-Symbol** für die Lautstärke: mit eingeschaltetem **Lautstärke als 0–100 %**
-ein Lautsprecher mit Prozentzeichen und darunter die aktuelle Lautstärke der Hauptzone, sonst der Lautsprecher
-allein — so siehst du auf einen Blick, welche Skala die Lautstärke-Datenpunkte eines Receivers tragen.
-
-**Jede Karte lässt sich bearbeiten**, auch eine gefundene — Name, Adresse und der Prozent-Schalter. Zwei
-Dinge sind dabei wichtig:
-
-- Gibst du einem gefundenen Receiver im Router eine **feste Adresse** und trägst sie ein, **wandert** das
-  Gerät in deine Liste. Ab da gilt es als von Hand eingetragen und die Suche lässt es in Ruhe. Das ist
-  der vorgesehene Weg — und der Grund, warum die Adresse eines gefundenen Geräts überhaupt änderbar ist.
-- **Die Objekt-Id ist das Modell des Geräts und das Ende seiner Seriennummer** (`rx-v6a-1a2b`), und sie
-  ändert sich nie, egal was du tippst — was du tippst, wird der Anzeigename. Umbenennen kostet dich also
-  nie die Datenpunkte, ihre Historie oder deine VIS-Bindungen. Zwei Geräte desselben Modells bekommen
-  zwei Ids; ein Gerät, das keine Seriennummer meldet, heißt nach seinem Modell (`rx-v473`, `rx-v473-2`).
+Wie eingetragene und gefundene Geräte nebeneinander laufen, was die Einstellung **Netzsuche nach
+Geräten** bewirkt und was die Gerätekarten zeigen und bearbeiten lassen, gehört zur Einrichtung — es
+steht in der [Adapter-Dokumentation](https://github.com/iobroker-community-adapters/ioBroker.yamaha/blob/master/docs/de/README.md). Darunter gilt eine Regel: **Die Objekt-Id ist das
+Modell des Geräts und das Ende seiner Seriennummer** (`rx-v6a-1a2b`), einmal festgelegt und nie
+geändert — was du eintippst, ist der Anzeigename; eine Umbenennung kostet dich also nie Datenpunkte,
+Verläufe oder VIS-Verknüpfungen.
 
 ## Die Einstellung „Netzwerkschnittstelle"
 

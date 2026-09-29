@@ -45,8 +45,10 @@ meisten Skripte.
 | `soundProgram` | das Klangprogramm / der DSP-Modus |
 | `sleep` | Einschlaf-Timer in Minuten |
 
-Ein Receiver mit dem YNCA-Protokoll trägt dazu `zoneName`: den eigenen Namen der Zone, wie der Receiver
-ihn speichert. Schreiben benennt die Zone am Gerät selbst um, höchstens 9 Zeichen.
+Daneben, wo das Gerät sie hat: `volumeUp` / `volumeDown` (ein Schritt lauter oder leiser, für eine
+Taste), `muteLevel` (ganz stumm oder das Absenken um −20 / −40 dB, lesbar und schreibbar) und `zoneName`
+— den eigenen Namen der Zone, wie der Receiver ihn speichert. Schreiben benennt die Zone am Gerät selbst
+um, höchstens 9 Zeichen.
 
 > **Zu `volume`:** der Datenpunkt trägt das, was der Receiver anzeigt — Dezibel bei einem Receiver mit
 > Dezibel-Anzeige, sonst seine eigene Zahlen-Skala, und der Bereich ist das, was dieser Receiver
@@ -73,8 +75,10 @@ Tuner, Spotify, ein Server oder das CD-Laufwerk ist. Du musst nicht je Quelle wo
 
 - **Läuft gerade:** `player.artist`, `player.album`, `player.track`, `player.albumArt` (die
   Webadresse des Titelbilds), `player.source`
-- **Transport:** `player.playback` (Play/Pause/Stop), `player.next`, `player.prev`,
-  `player.repeat`, `player.shuffle`
+- **Transport:** `player.playback` (die ioBroker-Codes: 0 Pause, 1 Play, 2 Stop), `player.next`,
+  `player.prev`, `player.repeat` (0 aus, 1 einer, 2 alle), `player.shuffle` — Wiederholen und Zufall
+  sind schreibbar, wo das Gerät sie annimmt; auf einem Receiver von vor 2010 zeigt der Block bei einer
+  Radioquelle auch `player.station`
 - **Zeiten:** `player.elapsedTime` und `player.totalTime` als **Zahl in Sekunden** (für Widgets),
   `player.elapsedTimeText` und `player.totalTimeText` als lesbarer Text (`1:23`)
 - **Blättern:** `player.browse.*` spiegelt das Medien-Menü des Geräts — acht sichtbare Zeilen,
@@ -84,12 +88,20 @@ Tuner, Spotify, ein Server oder das CD-Laufwerk ist. Du musst nicht je Quelle wo
 - **Je Quelle:** `player.netPlayer.*` (Favoriten, zuletzt gehört, Playlisten, dazu `player.netPlayer.playError` /
   `player.netPlayer.playMessage` — die eigene Meldung des Geräts, warum etwas nicht spielt), `player.cd.*` (das
   Laufwerk), `player.bluetooth.*` (Kopplung), `player.airplay.*`
+- **Listen als einzelne Datenpunkte:** jeder Favorit, jeder zuletzt gehörte Eintrag und jede Playlist
+  ist ein eigener Ordner — `player.netPlayer.favourites.1.name` / `.input`,
+  `player.netPlayer.recentItems.1.*`, `player.netPlayer.playlistNames.1.name` — neben der JSON-Liste, ein
+  Skript liest also einen Wert statt zu zerlegen. `player.netPlayer.presetSave` / `presetClear`
+  speichern und löschen einen Favoriten, `player.netPlayer.playPosition` springt im Titel,
+  `player.netPlayer.queueLength` / `queuePosition` sagen, wo in der Warteschlange es steht
 
 ## `tuner` — Radio
 
 Ein Band, eine Frequenz, ein Preset für AM, FM und DAB: `tuner.band`, `tuner.frequency` (immer in
-kHz), `tuner.preset`, dazu `tuner.presetUp` / `presetDown` / `presetSave` und `tuner.presets` als
-JSON-Liste. Die RDS-Texte stehen in `tuner.rdsService` / `rdsText` / `rdsTextB` / `rdsProgramType` —
+kHz), `tuner.preset`, dazu `tuner.presetUp` / `presetDown` / `presetSave` / `presetClear`,
+`tuner.searchUp` / `searchDown` (nächsten Sender suchen) und `tuner.presets` als JSON-Liste. Jeder
+gespeicherte Sender ist auch ein eigener Ordner — `tuner.storedStations.fm.1.name` / `.frequency` /
+`.band` (je Band ein Ordner, wo das Gerät sie je Band führt). Die RDS-Texte stehen in `tuner.rdsService` / `rdsText` / `rdsTextB` / `rdsProgramType` —
 nur die, die der Tuner wirklich liefert. Was wirklich DAB-spezifisch ist (Service, Ensemble, DLS,
 Qualität, Suchlauf), liegt unter `tuner.dab.*`, mit `tuner.dab.serviceUp` / `tuner.dab.serviceDown` zum
 Weiterschalten der Services. Bei DAB lässt sich die Frequenz nicht schreiben; ein Schreibversuch
@@ -125,9 +137,10 @@ Beschreibbar ist jeder davon, wo das Gerät einen Weg zum Setzen meldet.
 
 | Ordner | Was drin ist |
 |---|---|
-| `scene` | `scene.recall` (beschreibbar per Nummer oder Titel) und `scene.list` als JSON mit allen Plätzen |
+| `scene` | `scene.recall` (beschreibbar per Nummer oder Titel), `scene.list` als JSON mit allen Plätzen und `scene.title1` … je Szenentitel ein Datenpunkt |
+| `clock` | Uhr und Wecker der MusicCast-Radiowecker: Zeitabgleich, 12-/24-Stunden-Anzeige und der Wecker — schreibbar, wo das Gerät es annimmt |
 | `hdmi` | die HDMI-Ausgänge und Standby-Through |
-| `remote` | `remote.cursor` und `remote.menu` — die Bildschirm-Fernbedienung: hoch, runter, links, rechts, OK, zurück, Home |
+| `remote` | `remote.cursor` und `remote.menu` — die Bildschirm-Fernbedienung: hoch, runter, links, rechts, OK, zurück, Home; Zonen mit eigener Fernbedienung tragen sie unter `multiroom.zone2.remote.*` |
 | `advanced` | Werte der Setup-Ebene: `advanced.maxVolume`, `advanced.inputNames.*`, Lautsprecher-Einstellungen (`advanced.speakers.*`, Lautsprecher A/B, Muster), `advanced.irSensor`, `advanced.displayBrightness`, Auto-Standby |
 
 ## Ganze Gruppen abschalten

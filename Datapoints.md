@@ -44,8 +44,9 @@ scripts use.
 | `soundProgram` | the sound program / DSP mode |
 | `sleep` | sleep timer in minutes |
 
-A receiver with the YNCA protocol also carries `zoneName`: the zone's own name as the receiver stores
-it. Writing it renames the zone on the device itself, up to 9 characters.
+Next to them, where the device has them: `volumeUp` / `volumeDown` (one step up or down, for a button),
+`muteLevel` (full mute or the −20 / −40 dB lowering, readable and writable), and `zoneName` — the zone's
+own name as the receiver stores it. Writing it renames the zone on the device itself, up to 9 characters.
 
 > **About `volume`:** the datapoint carries what the receiver displays — decibels on a receiver with
 > a decibel display, its own number scale otherwise, and the range is what that receiver accepts.
@@ -72,8 +73,10 @@ place per source.
 
 - **Now playing:** `player.artist`, `player.album`, `player.track`, `player.albumArt` (the web
   address of the cover), `player.source`
-- **Transport:** `player.playback` (play/pause/stop), `player.next`, `player.prev`,
-  `player.repeat`, `player.shuffle`
+- **Transport:** `player.playback` (the ioBroker codes: 0 pause, 1 play, 2 stop), `player.next`,
+  `player.prev`, `player.repeat` (0 off, 1 one, 2 all), `player.shuffle` — repeat and shuffle can be
+  written where the device takes them; on a receiver from before 2010 the block shows `player.station`
+  too, for a radio source
 - **Times:** `player.elapsedTime` and `player.totalTime` as **numbers in seconds** (for widgets),
   `player.elapsedTimeText` and `player.totalTimeText` as readable text (`1:23`)
 - **Browsing:** `player.browse.*` mirrors the device's media menu — eight visible lines,
@@ -83,12 +86,20 @@ place per source.
 - **Per source:** `player.netPlayer.*` (favourites, recent, playlists, and `player.netPlayer.playError` /
   `player.netPlayer.playMessage` — the device's own report why something did not play), `player.cd.*` (the drive),
   `player.bluetooth.*` (pairing), `player.airplay.*`
+- **Lists as single datapoints:** every favourite, recent item and playlist is a folder of its own —
+  `player.netPlayer.favourites.1.name` / `.input`, `player.netPlayer.recentItems.1.*`,
+  `player.netPlayer.playlistNames.1.name` — next to the JSON list, so a script reads one value instead of
+  parsing. `player.netPlayer.presetSave` / `presetClear` store and clear a favourite,
+  `player.netPlayer.playPosition` jumps within the track, `player.netPlayer.queueLength` /
+  `queuePosition` tell where in the queue it is
 
 ## `tuner` — radio
 
 One band, one frequency, one preset for AM, FM and DAB: `tuner.band`, `tuner.frequency` (always in
-kHz), `tuner.preset`, plus `tuner.presetUp` / `presetDown` / `presetSave` and `tuner.presets` as a
-JSON list. RDS texts sit in `tuner.rdsService` / `rdsText` / `rdsTextB` / `rdsProgramType` — only
+kHz), `tuner.preset`, plus `tuner.presetUp` / `presetDown` / `presetSave` / `presetClear`,
+`tuner.searchUp` / `searchDown` (search the next station) and `tuner.presets` as a JSON list. Every
+stored station is also a folder of its own — `tuner.storedStations.fm.1.name` / `.frequency` / `.band`
+(one folder per band where the device keeps them per band). RDS texts sit in `tuner.rdsService` / `rdsText` / `rdsTextB` / `rdsProgramType` — only
 those the tuner actually delivers. Genuinely DAB-specific detail (service, ensemble, DLS, quality,
 scan) is under `tuner.dab.*`, with `tuner.dab.serviceUp` / `tuner.dab.serviceDown` to step through the
 services. On DAB the frequency cannot be written; a write shows the current value again.
@@ -122,9 +133,10 @@ the device declares a way to set it.
 
 | Folder | What is in it |
 |---|---|
-| `scene` | `scene.recall` (writable by number or title) and `scene.list` as JSON with every slot |
+| `scene` | `scene.recall` (writable by number or title), `scene.list` as JSON with every slot, and `scene.title1` … one datapoint per scene title |
+| `clock` | the clock and alarm of MusicCast clock radios: time sync, 12/24-hour format, and the alarm — writable where the device takes it |
 | `hdmi` | the HDMI outputs and standby-through |
-| `remote` | `remote.cursor` and `remote.menu` — the on-screen remote: up, down, left, right, select, return, home |
+| `remote` | `remote.cursor` and `remote.menu` — the on-screen remote: up, down, left, right, select, return, home; zones with a remote of their own carry it under `multiroom.zone2.remote.*` |
 | `advanced` | setup-level values: `advanced.maxVolume`, `advanced.inputNames.*`, speaker settings (`advanced.speakers.*`, speaker A/B, pattern), `advanced.irSensor`, `advanced.displayBrightness`, auto power standby |
 
 ## Switching whole groups off

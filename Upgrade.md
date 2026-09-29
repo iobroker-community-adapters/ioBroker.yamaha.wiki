@@ -1,6 +1,6 @@
 **English** | [Deutsch](Umstieg)
 
-# Upgrading to version 2.x
+# Upgrading
 
 > ### ⚠️ Read this first if you also run the `musiccast` adapter
 >
@@ -16,7 +16,7 @@
 |---|---|
 | `yamaha` 0.5.x (the old adapter) | [Coming from yamaha 0.5.x](#coming-from-yamaha-05x) |
 | `musiccast` | [Coming from musiccast](#coming-from-musiccast) |
-| `yamaha` 1.x or 2.x | [Coming from 1.x or 2.x](#coming-from-1x-or-2x) |
+| `yamaha` 1.x, 2.x or 3.0 | [Coming from 1.x, 2.x or 3.0](#coming-from-1x-2x-or-30) |
 
 ---
 
@@ -91,10 +91,10 @@ touches the other one — you do the move yourself.
 4. **Delete the `musiccast` instance.** Not before this step, so you can compare, but do not leave it
    running permanently: two adapters on one device get in each other's way.
 
-## Coming from 1.x or 2.x
+## Coming from 1.x, 2.x or 3.0
 
 Update normally. The adapter announces each tree change with a dialog and cleans up behind itself.
-Three changes are worth knowing:
+Four changes are worth knowing:
 
 - **2.2.0** — `player.elapsedTime` and `player.totalTime` became numbers in seconds. The readable
   form (`1:23`) moved to `player.elapsedTimeText` and `player.totalTimeText`.
@@ -108,7 +108,12 @@ Three changes are worth knowing:
   adapter moves the whole tree by itself — values, recording settings, rooms, functions and aliases
   go along, and recorded history continues in its old series. A device that is switched off during
   the update moves at the next start after it has answered; the log names every move. Scripts, VIS
-  views and other adapters that use the old ids need the new ones.
+  views and other adapters that use the old ids need the new ones. Do not go back to 2.x afterwards:
+  2.x derives the id from the name again, so a found device and a row carried over from the old
+  adapter would get a second, empty tree next to the moved one.
+- **3.1.0** — `player.playback` follows the ioBroker standard: `0` pause, `1` play, `2` stop (until
+  3.0: `0` play, `1` stop, `2` pause). A script that compares the number needs the new codes; one that
+  presses `player.play` / `pause` / `stop` is not affected.
 
 ## Still stuck?
 
