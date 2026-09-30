@@ -45,7 +45,7 @@ Soundbar keinen Sleep-Timer.
 | `mute` | stumm ja/nein — auch ja, solange der Receiver nur leiser stellt (−20 / −40 dB) |
 | `input` | die Quelle; das Auswahlmenü trägt die Namen, die **du** den Buchsen am Gerät gegeben hast |
 | `soundProgram` | das Klangprogramm / der DSP-Modus |
-| `sleep` | Einschlaf-Timer in Minuten |
+| `sleep` | Einschlaf-Timer — die festen Stufen des Receivers (Off, 30 min …); ein reines MusicCast-Gerät zählt Minuten |
 
 Daneben, wo das Gerät sie hat:
 

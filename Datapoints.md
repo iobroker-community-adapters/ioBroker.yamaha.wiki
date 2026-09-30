@@ -43,7 +43,7 @@ off; a device gets those it has — a speaker has no sound program, some soundba
 | `mute` | muted yes/no — also yes while the receiver only lowers the sound (−20 / −40 dB) |
 | `input` | the source; the dropdown carries the names **you** gave the sockets on the device |
 | `soundProgram` | the sound program / DSP mode |
-| `sleep` | sleep timer in minutes |
+| `sleep` | sleep timer — the receiver's own steps (Off, 30 min …); a MusicCast-only device counts minutes |
 
 Next to them, where the device has them:
 
