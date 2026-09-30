@@ -93,7 +93,8 @@ Tuner, Spotify, ein Server oder das CD-Laufwerk ist. Du musst nicht je Quelle wo
   `player.netPlayer.recentItems.1.*`, `player.netPlayer.playlistNames.1.name` — neben der JSON-Liste, ein
   Skript liest also einen Wert statt zu zerlegen. `player.netPlayer.presetSave` / `presetClear`
   speichern und löschen einen Favoriten, `player.netPlayer.playPosition` springt im Titel,
-  `player.netPlayer.queueLength` / `queuePosition` sagen, wo in der Warteschlange es steht
+  `player.netPlayer.queueLength` / `queuePosition` sagen, wo in der Warteschlange es steht, und
+  `player.netPlayer.queueTracks.1.name` … trägt je einen Titel der Warteschlange
 
 ## `tuner` — Radio
 

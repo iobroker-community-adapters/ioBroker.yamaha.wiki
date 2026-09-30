@@ -91,7 +91,8 @@ place per source.
   `player.netPlayer.playlistNames.1.name` — next to the JSON list, so a script reads one value instead of
   parsing. `player.netPlayer.presetSave` / `presetClear` store and clear a favourite,
   `player.netPlayer.playPosition` jumps within the track, `player.netPlayer.queueLength` /
-  `queuePosition` tell where in the queue it is
+  `queuePosition` tell where in the queue it is, and `player.netPlayer.queueTracks.1.name` … holds one
+  track of the queue each
 
 ## `tuner` — radio
 
