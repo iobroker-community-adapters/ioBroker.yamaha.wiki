@@ -27,7 +27,8 @@ yamaha.0.<model>-<end of serial>          e.g. yamaha.0.rx-v6a-1a2b
 └── advanced.*      setup-level: maximum volume, input names, speakers
 ```
 
-Zones repeat the same shape: `multiroom.zone2.volume`, `multiroom.zone2.player.artist` and so on.
+Zones repeat the same shape: `multiroom.zone2.volume`, `multiroom.zone2.volumeUp`, `multiroom.zone2.volumeDown`,
+`multiroom.zone2.muteLevel`, `multiroom.zone2.player.artist` and so on.
 What is device-wide (party mode, master power, the MusicCast group) sits directly in `multiroom`.
 
 ## The amplifier core — always there
@@ -44,8 +45,8 @@ scripts use.
 | `soundProgram` | the sound program / DSP mode |
 | `sleep` | sleep timer in minutes |
 
-Next to them, where the device has them: `volumeUp` / `volumeDown` (one step up or down, for a button),
-`muteLevel` (full mute or the −20 / −40 dB lowering, readable and writable), and `zoneName` — the zone's
+Next to them, where the device has them: `volumeUp` / `volumeDown` (one step up or down, for a button — in
+full `yamaha.0.<device>.volumeUp` and `yamaha.0.<device>.volumeDown`), `muteLevel` (`yamaha.0.<device>.muteLevel`: full mute or the −20 / −40 dB lowering, readable and writable), and `zoneName` — the zone's
 own name as the receiver stores it. Writing it renames the zone on the device itself, up to 9 characters.
 
 > **About `volume`:** the datapoint carries what the receiver displays — decibels on a receiver with
@@ -87,20 +88,23 @@ place per source.
   `player.netPlayer.playMessage` — the device's own report why something did not play), `player.cd.*` (the drive),
   `player.bluetooth.*` (pairing), `player.airplay.*`
 - **Lists as single datapoints:** every favourite, recent item and playlist is a folder of its own —
-  `player.netPlayer.favourites.1.name` / `.input`, `player.netPlayer.recentItems.1.*`,
+  `player.netPlayer.favourites.1.name` / `.input`, `player.netPlayer.recentItems.1.name` and
+  `player.netPlayer.recentItems.1.input`,
   `player.netPlayer.playlistNames.1.name` — next to the JSON list, so a script reads one value instead of
-  parsing. `player.netPlayer.presetSave` / `presetClear` store and clear a favourite,
+  parsing. `player.netPlayer.presetSave` and `player.netPlayer.presetClear` store and clear a favourite,
+  `player.netPlayer.playErrorText` says in words why something did not play,
   `player.netPlayer.playPosition` jumps within the track, `player.netPlayer.queueLength` /
-  `queuePosition` tell where in the queue it is, and `player.netPlayer.queueTracks.1.name` … holds one
+  `player.netPlayer.queuePosition` tell where in the queue it is, and `player.netPlayer.queueTracks.1.name` … holds one
   track of the queue each
 
 ## `tuner` — radio
 
 One band, one frequency, one preset for AM, FM and DAB: `tuner.band`, `tuner.frequency` (always in
-kHz), `tuner.preset`, plus `tuner.presetUp` / `presetDown` / `presetSave` / `presetClear`,
-`tuner.searchUp` / `searchDown` (search the next station) and `tuner.presets` as a JSON list. Every
+kHz), `tuner.preset`, plus `tuner.presetUp` / `presetDown` / `presetSave` and `tuner.presetClear`,
+`tuner.searchUp` and `tuner.searchDown` (search the next station) and `tuner.presets` as a JSON list. Every
 stored station is also a folder of its own — `tuner.storedStations.fm.1.name` / `.frequency` / `.band`
-(one folder per band where the device keeps them per band). RDS texts sit in `tuner.rdsService` / `rdsText` / `rdsTextB` / `rdsProgramType` — only
+(one folder per band where the device keeps them per band, e.g. `tuner.storedStations.dab.1.name`,
+`tuner.storedStations.dab.1.frequency`, `tuner.storedStations.dab.1.band`). RDS texts sit in `tuner.rdsService` / `rdsText` / `rdsTextB` / `rdsProgramType` — only
 those the tuner actually delivers. Genuinely DAB-specific detail (service, ensemble, DLS, quality,
 scan) is under `tuner.dab.*`, with `tuner.dab.serviceUp` / `tuner.dab.serviceDown` to step through the
 services. On DAB the frequency cannot be written; a write shows the current value again.
@@ -134,7 +138,7 @@ the device declares a way to set it.
 
 | Folder | What is in it |
 |---|---|
-| `scene` | `scene.recall` (writable by number or title), `scene.list` as JSON with every slot, and `scene.title1` … one datapoint per scene title |
+| `scene` | `scene.recall` (writable by number or title), `scene.list` as JSON with every slot, and one datapoint per scene title: `scene.title1`, `scene.title2`, `scene.title3`, `scene.title4`, `scene.title5`, `scene.title6`, `scene.title7`, `scene.title8`, `scene.title9`, `scene.title10`, `scene.title11`, `scene.title12` |
 | `clock` | the clock and alarm of MusicCast clock radios: time sync, 12/24-hour format, and the alarm — writable where the device takes it |
 | `hdmi` | the HDMI outputs and standby-through |
 | `remote` | `remote.cursor` and `remote.menu` — the on-screen remote: up, down, left, right, select, return, home; zones with a remote of their own carry it under `multiroom.zone2.remote.*` |
