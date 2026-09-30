@@ -57,7 +57,7 @@ pace the Yamaha specification requires. On a receiver that is roughly half a min
 remembered per device, so the next start is fast.
 
 It is asked again when the model or the firmware changes, or when an adapter update changes the
-questioning itself — the update dialog tells you when that happens.
+questioning itself.
 
 ## "The volume value is not what I expect"
 

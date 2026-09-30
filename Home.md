@@ -6,7 +6,7 @@ Welcome to the **yamaha** wiki. This adapter controls network-capable Yamaha aud
 
 ## Topics
 
-- **[Upgrade](Upgrade)** — coming from yamaha 0.5.x, from `musiccast`, or from an earlier 2.x. **Start here if you already run one of them.**
+- **[Upgrade](Upgrade)** — coming from yamaha 0.5.x, from `musiccast`, or from an earlier version (1.x to 3.0). **Start here if you already run one of them.**
 - **[Setup](Setup)** — finding your device, manual entry, what happens on the first start
 - **[Protocols](Protocols)** — why your device can more or less than someone else's
 - **[Datapoints](Datapoints)** — what is in the object tree and where to find it

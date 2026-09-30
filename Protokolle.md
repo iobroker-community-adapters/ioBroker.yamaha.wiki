@@ -22,7 +22,7 @@ Jeden davon gibt es noch in Geräten da draußen, und sie können unterschiedlic
 | Zonen 2/3/4 | ✅ | ✅ | ✅ |
 | Tuner (FM/AM) | eingeschränkt | ✅ | ✅ |
 | DAB | — | ✅ | ✅ |
-| Was gerade läuft (Interpret, Album, Cover) | — | eingeschränkt | ✅ |
+| Was gerade läuft (Interpret, Album, Cover) | ✅ | eingeschränkt | ✅ |
 | Im Medien-Menü blättern | ✅ | ✅ | ✅ |
 | CD-Laufwerk | — | — | ✅ |
 | Multiroom-Gruppen | — | — | ✅ |
@@ -67,7 +67,7 @@ hat:
 
 ## Was fehlt, wenn ein Gerät nur eines spricht
 
-- **Nur XML:** keine Wiedergabe-Informationen, kein DAB, kein Multiroom. Werte werden abgefragt, am
+- **Nur XML:** kein DAB, kein Multiroom. Werte werden abgefragt, am
   Gerät vorgenommene Änderungen erscheinen also verzögert. Den Abstand stellst du mit dem
   **XML-Abfrageintervall** in den Instanz-Einstellungen ein.
 - **Nur MusicCast (Lautsprecher, Soundbar, CD-Receiver):** keine Surround-Verarbeitung, kein HDMI,

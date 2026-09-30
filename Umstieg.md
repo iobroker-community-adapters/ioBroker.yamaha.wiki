@@ -29,9 +29,9 @@
 Aufzeichnungen, die auf die alten Pfade zeigen, funktionieren nicht mehr. Das ist kein Fehler, den
 man wegkonfigurieren kann — der alte Baum ist weg.
 
-**Du bekommst fünf Dialoge hintereinander.** Der Adapter meldet jede Baum-Änderung seit deiner
-Version: eine für 1.0.0, eine für 2.0.0, eine für 2.2.0, eine für 2.8.0 und eine für 3.0.0. Bestätige
-alle fünf. Sie sagen dasselbe wie diese Seite.
+**Du bekommst sechs Dialoge hintereinander.** Der Adapter meldet jede Baum-Änderung seit deiner
+Version: je einen für 1.0.0, 2.0.0, 2.2.0, 2.8.0, 3.0.0 und 3.1.0. Bestätige alle sechs. Sie sagen
+dasselbe wie diese Seite.
 
 **Deine IP-Adresse wird übernommen.** Der alte Adapter hatte ein Gerät in den Einstellungen, der neue
 hat eine Geräteliste. Die Adresse wandert beim ersten Start von selbst hinüber — du musst sie nicht
@@ -117,7 +117,9 @@ auf. Vier Änderungen sind es wert, sie zu kennen:
   leeren Baum neben dem umgezogenen.
 - **3.1.0** — `player.playback` folgt dem ioBroker-Standard: `0` Pause, `1` Play, `2` Stop (bis 3.0:
   `0` Play, `1` Stop, `2` Pause). Ein Skript, das die Zahl vergleicht, braucht die neuen Codes; eines,
-  das `player.play` / `pause` / `stop` drückt, ist nicht betroffen.
+  das `player.play` / `pause` / `stop` drückt, ist nicht betroffen. `player.source` zeigt auch auf
+  MusicCast-Geräten den Namen des Eingangs (`NET RADIO`, `Spotify`), wo bisher die MusicCast-Kennung
+  (`net_radio`) stand.
 
 ## Kommst du nicht weiter?
 

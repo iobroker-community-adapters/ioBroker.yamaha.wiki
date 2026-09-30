@@ -45,9 +45,13 @@ scripts use.
 | `soundProgram` | the sound program / DSP mode |
 | `sleep` | sleep timer in minutes |
 
-Next to them, where the device has them: `volumeUp` / `volumeDown` (one step up or down, for a button — in
-full `yamaha.0.<device>.volumeUp` and `yamaha.0.<device>.volumeDown`), `muteLevel` (`yamaha.0.<device>.muteLevel`: full mute or the −20 / −40 dB lowering, readable and writable), and `zoneName` — the zone's
-own name as the receiver stores it. Writing it renames the zone on the device itself, up to 9 characters.
+Next to them, where the device has them:
+
+| Datapoint | What it does |
+|---|---|
+| `yamaha.0.<device>.volumeUp` · `yamaha.0.<device>.volumeDown` | one step up or down, for a button |
+| `yamaha.0.<device>.muteLevel` | full mute or the −20 / −40 dB lowering, readable and writable |
+| `zoneName` | the zone's own name as the receiver stores it; writing it renames the zone on the device itself, up to 9 characters |
 
 > **About `volume`:** the datapoint carries what the receiver displays — decibels on a receiver with
 > a decibel display, its own number scale otherwise, and the range is what that receiver accepts.
@@ -61,6 +65,10 @@ own name as the receiver stores it. Writing it renames the zone on the device it
 A value you write is confirmed (`ack`) once the device reports it back. If the device refuses it,
 the datapoint shows the device's own value again and the log says why.
 
+Dropdowns show their values in your ioBroker language — "Paused", "Not muted", "FM (VHF)". What a
+script reads and writes stays the value underneath (`0`, `Off`, `FM`); only names the device or you
+gave (inputs, scenes, sound programs) keep the device's words.
+
 ## `info` — what the adapter knows about the device
 
 `info.model`, `info.firmware`, `info.ip`, `info.connection` (is the device reachable) and
@@ -73,7 +81,7 @@ whether that is the tuner, Spotify, a server or the CD drive. You do not have to
 place per source.
 
 - **Now playing:** `player.artist`, `player.album`, `player.track`, `player.albumArt` (the web
-  address of the cover), `player.source`
+  address of the cover), `player.source` (the input's name, e.g. `NET RADIO`)
 - **Transport:** `player.playback` (the ioBroker codes: 0 pause, 1 play, 2 stop), `player.next`,
   `player.prev`, `player.repeat` (0 off, 1 one, 2 all), `player.shuffle` — repeat and shuffle can be
   written where the device takes them; on a receiver from before 2010 the block shows `player.station`

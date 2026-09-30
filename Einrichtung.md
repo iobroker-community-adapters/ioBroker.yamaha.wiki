@@ -57,7 +57,7 @@ Modell des Geräts und das Ende seiner Seriennummer** (`rx-v6a-1a2b`), einmal fe
 geändert — was du eintippst, ist der Anzeigename; eine Umbenennung kostet dich also nie Datenpunkte,
 Verläufe oder VIS-Verknüpfungen.
 
-## Die Einstellung „Netzwerkschnittstelle"
+## Die Einstellung „Netzwerk-Interface"
 
 Diese Einstellung bestimmt, über welche Netzwerkkarte die **Suche** rausgeht. Wenn du mehrere
 Netzwerkkarten hast und die Suche nichts findet, ist das Benennen der richtigen Karte hier meist die

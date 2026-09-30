@@ -20,7 +20,7 @@ fehlt.
 | **Funk-Lautsprecher** | MusicCast 20/50, WX, ISX | MusicCast | Wiedergabe, Multiroom, einen Tuner nur, wo das Modell einen hat (z. B. ISX); eine Zone |
 | **Soundbar** | YSP, YAS, ATS, SR-B | MusicCast | Wiedergabe, Klangprogramme; eine Zone |
 | **CD-Receiver / Netzwerkplayer** | CRX, MCR, CD-NT | MusicCast | Wiedergabe samt CD-Laufwerk |
-| **Receiver vor ca. 2010** | RX-V ab etwa 2008 | XML | Ein/Aus, Lautstärke, Eingang, Klangprogramm, das Menü der Netzwerkquellen; ein älterer Dialekt mit weniger Detail |
+| **Receiver vor ca. 2010** | RX-V ab etwa 2008 | XML | Ein/Aus, Lautstärke, Eingang, Klangprogramm, was gerade läuft, das Menü der Netzwerkquellen; ein älterer Dialekt mit weniger Detail |
 
 ## Warum der Receiver deines Nachbarn andere Datenpunkte hat
 

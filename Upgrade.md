@@ -28,9 +28,9 @@
 that point at the old paths stop working. This is not a bug you can configure away — the old tree is
 gone.
 
-**You will see five dialogs in a row.** The adapter announces every tree change since your version:
-one for 1.0.0, one for 2.0.0, one for 2.2.0, one for 2.8.0 and one for 3.0.0. Confirm all five. They
-tell you the same thing this page does.
+**You will see six dialogs in a row.** The adapter announces every tree change since your version:
+one each for 1.0.0, 2.0.0, 2.2.0, 2.8.0, 3.0.0 and 3.1.0. Confirm all six. They tell you the same
+thing this page does.
 
 **Your IP address is carried over.** The old adapter had one device in its settings; the new one has
 a device list. The address moves across by itself on the first start — you do not have to type it in
@@ -113,7 +113,8 @@ Four changes are worth knowing:
   adapter would get a second, empty tree next to the moved one.
 - **3.1.0** — `player.playback` follows the ioBroker standard: `0` pause, `1` play, `2` stop (until
   3.0: `0` play, `1` stop, `2` pause). A script that compares the number needs the new codes; one that
-  presses `player.play` / `pause` / `stop` is not affected.
+  presses `player.play` / `pause` / `stop` is not affected. `player.source` shows the input's name
+  (`NET RADIO`, `Spotify`) on MusicCast devices too, where it used to carry MusicCast's id (`net_radio`).
 
 ## Still stuck?
 

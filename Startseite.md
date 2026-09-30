@@ -6,7 +6,7 @@ Willkommen im **yamaha**-Wiki. Dieser Adapter steuert netzwerkfähige Yamaha-Aud
 
 ## Themen
 
-- **[Umstieg](Umstieg)** — von yamaha 0.5.x, von `musiccast` oder von einem früheren 2.x. **Fang hier an, wenn du eines davon schon nutzt.**
+- **[Umstieg](Umstieg)** — von yamaha 0.5.x, von `musiccast` oder von einer früheren Version (1.x bis 3.0). **Fang hier an, wenn du eines davon schon nutzt.**
 - **[Einrichtung](Einrichtung)** — Gerät finden, von Hand eintragen, was beim ersten Start passiert
 - **[Protokolle](Protokolle)** — warum dein Gerät mehr oder weniger kann als ein anderes
 - **[Datenpunkte](Datenpunkte)** — was im Objektbaum steht und wo du es findest

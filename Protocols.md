@@ -22,7 +22,7 @@ Every one of them still exists in devices out there, and they can do different a
 | Zones 2/3/4 | ✅ | ✅ | ✅ |
 | Tuner (FM/AM) | limited | ✅ | ✅ |
 | DAB | — | ✅ | ✅ |
-| What is playing (artist, album, cover) | — | limited | ✅ |
+| What is playing (artist, album, cover) | ✅ | limited | ✅ |
 | Browsing the media menu | ✅ | ✅ | ✅ |
 | CD drive | — | — | ✅ |
 | Multiroom groups | — | — | ✅ |
@@ -64,7 +64,7 @@ Look at `<device>.info.transports.*` — one flag per protocol, `true` if it ans
 
 ## What is missing when a device speaks only one
 
-- **Only XML:** no playback information, no DAB, no multiroom. Values are polled, so changes made at
+- **Only XML:** no DAB, no multiroom. Values are polled, so changes made at
   the device show up delayed. The interval is the **XML query interval** in the instance settings.
 - **Only MusicCast (speaker, soundbar, CD receiver):** no surround processing, no HDMI, usually one
   zone. That is the device, not the adapter.

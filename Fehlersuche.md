@@ -11,7 +11,7 @@ sich überhaupt melden.
 
 1. **Ein Receiver von vor ca. 2010 meldet sich nie.** Trag ihn von Hand ein: Instanz-Einstellungen →
    **+** → IP-Adresse eingeben. Das ist für diese Generation der normale Weg, kein Notbehelf.
-2. **Mehrere Netzwerkkarten?** Stell in den Instanz-Einstellungen die **Netzwerkschnittstelle** auf
+2. **Mehrere Netzwerkkarten?** Stell in den Instanz-Einstellungen das **Netzwerk-Interface** auf
    die, die im selben Netz wie der Receiver liegt. Sonst geht die Suche womöglich über die falsche
    Karte raus.
 3. **Receiver in einem anderen Subnetz oder VLAN?** Die Suche geht nicht über die Grenze. Von Hand
@@ -60,7 +60,7 @@ dem Tempo, das die Yamaha-Spezifikation verlangt. Bei einem Receiver ist das etw
 Das Ergebnis wird je Gerät gemerkt, der nächste Start ist schnell.
 
 Neu gefragt wird, wenn sich Modell oder Firmware ändern oder ein Adapter-Update die Fragerei selbst
-ändert — der Update-Dialog sagt dir, wenn das passiert.
+ändert.
 
 ## „Der Lautstärke-Wert ist nicht der, den ich erwarte"
 

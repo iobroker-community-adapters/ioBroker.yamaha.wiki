@@ -46,11 +46,13 @@ meisten Skripte.
 | `soundProgram` | das Klangprogramm / der DSP-Modus |
 | `sleep` | Einschlaf-Timer in Minuten |
 
-Daneben, wo das Gerät sie hat: `volumeUp` / `volumeDown` (ein Schritt lauter oder leiser, für eine
-Taste — ausgeschrieben `yamaha.0.<device>.volumeUp` und `yamaha.0.<device>.volumeDown`), `muteLevel`
-(`yamaha.0.<device>.muteLevel`: ganz stumm oder das Absenken um −20 / −40 dB, lesbar und schreibbar) und `zoneName`
-— den eigenen Namen der Zone, wie der Receiver ihn speichert. Schreiben benennt die Zone am Gerät selbst
-um, höchstens 9 Zeichen.
+Daneben, wo das Gerät sie hat:
+
+| Datenpunkt | Was er macht |
+|---|---|
+| `yamaha.0.<device>.volumeUp` · `yamaha.0.<device>.volumeDown` | ein Schritt lauter oder leiser, für eine Taste |
+| `yamaha.0.<device>.muteLevel` | ganz stumm oder das Absenken um −20 / −40 dB, lesbar und schreibbar |
+| `zoneName` | der eigene Name der Zone, wie der Receiver ihn speichert; Schreiben benennt die Zone am Gerät selbst um, höchstens 9 Zeichen |
 
 > **Zu `volume`:** der Datenpunkt trägt das, was der Receiver anzeigt — Dezibel bei einem Receiver mit
 > Dezibel-Anzeige, sonst seine eigene Zahlen-Skala, und der Bereich ist das, was dieser Receiver
@@ -64,6 +66,10 @@ um, höchstens 9 Zeichen.
 Ein Wert, den du schreibst, wird bestätigt (`ack`), sobald das Gerät ihn zurückmeldet. Lehnt das
 Gerät ihn ab, zeigt der Datenpunkt wieder den Wert des Geräts, und das Log sagt, warum.
 
+Auswahllisten zeigen ihre Werte in deiner ioBroker-Sprache — „Pausiert“, „Nicht stumm“, „UKW“. Was
+ein Skript liest und schreibt, bleibt der Wert darunter (`0`, `Off`, `FM`); nur Namen, die das Gerät
+oder du vergeben habt (Eingänge, Szenen, Klangprogramme), behalten die Wörter des Geräts.
+
 ## `info` — was der Adapter über das Gerät weiß
 
 `info.model`, `info.firmware`, `info.ip`, `info.connection` (ist das Gerät erreichbar) und
@@ -76,7 +82,7 @@ Gerät ihn ab, zeigt der Datenpunkt wieder den Wert des Geräts, und das Log sag
 Tuner, Spotify, ein Server oder das CD-Laufwerk ist. Du musst nicht je Quelle woanders nachsehen.
 
 - **Läuft gerade:** `player.artist`, `player.album`, `player.track`, `player.albumArt` (die
-  Webadresse des Titelbilds), `player.source`
+  Webadresse des Titelbilds), `player.source` (der Name des Eingangs, z. B. `NET RADIO`)
 - **Transport:** `player.playback` (die ioBroker-Codes: 0 Pause, 1 Play, 2 Stop), `player.next`,
   `player.prev`, `player.repeat` (0 aus, 1 einer, 2 alle), `player.shuffle` — Wiederholen und Zufall
   sind schreibbar, wo das Gerät sie annimmt; auf einem Receiver von vor 2010 zeigt der Block bei einer
@@ -151,7 +157,7 @@ Beschreibbar ist jeder davon, wo das Gerät einen Weg zum Setzen meldet.
 
 ## Ganze Gruppen abschalten
 
-In den Instanz-Einstellungen gibt es den Abschnitt **Datenpunkte**: Wiedergabe & Browsing, Tuner,
+In den Instanz-Einstellungen gibt es den Abschnitt **Datenpunkte**: Wiedergabe & Browsen, Tuner,
 Multiroom, HDMI, Szenen, Klang, Erweitert, Uhr & Wecker. Eine abgeschaltete Gruppe wird aus dem Baum
 entfernt und gar nicht erst abgefragt, was auch den Start beschleunigt. Der Verstärker-Kern bleibt
 immer.
