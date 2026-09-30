@@ -32,10 +32,11 @@ Zonen wiederholen dieselbe Form: `multiroom.zone2.volume`, `multiroom.zone2.volu
 weiter. Was für das ganze Gerät gilt (Party-Modus, Master-Power, die MusicCast-Gruppe), steht direkt
 in `multiroom`.
 
-## Der Verstärker-Kern — immer vorhanden
+## Der Verstärker-Kern — nie abschaltbar
 
-Sechs Datenpunkte, direkt unter dem Geräte-Knoten. Die gibt es auf jedem Gerät, und die brauchen die
-meisten Skripte.
+Sechs Datenpunkte, direkt unter dem Geräte-Knoten, und die brauchen die meisten Skripte. Sie lassen sich
+nicht abschalten; ein Gerät bekommt die, die es hat — ein Lautsprecher hat kein Klangprogramm, manche
+Soundbar keinen Sleep-Timer.
 
 | Datenpunkt | Was er macht |
 |---|---|
@@ -132,9 +133,9 @@ Beschreibbar ist jeder davon, wo das Gerät einen Weg zum Setzen meldet.
 
 ## `multiroom` — Zonen und Gruppen
 
-- **Zonen:** `multiroom.zone2` … `zone4`, jede mit eigenem Power, Lautstärke, Eingang und
-  Player-Block. Zone 4 ist bewusst dünn — Power, Eingang, Sleep und Szenennamen ist alles, was
-  irgendein Modell dort anbietet.
+- **Zonen:** `multiroom.zone2` … `zone4`, jede mit eigenem Power, Eingang, Szenen und Player-Block, Zone 2
+  und 3 auch mit Lautstärke und Stummschalten. Zone 4 ist bewusst dünn — Power, Eingang, Sleep und Szenen
+  ist alles, was irgendein Modell dort anbietet.
 - **Alle Zonen auf einmal:** `multiroom.masterPower`, `multiroom.party`, `multiroom.partyVolumeUp` /
   `Down`
 - **Zone B:** `multiroom.zoneB.*` auf Receivern mit einer zweiten Lautsprecher-Zone, samt

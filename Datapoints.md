@@ -31,10 +31,10 @@ Zones repeat the same shape: `multiroom.zone2.volume`, `multiroom.zone2.volumeUp
 `multiroom.zone2.muteLevel`, `multiroom.zone2.player.artist` and so on.
 What is device-wide (party mode, master power, the MusicCast group) sits directly in `multiroom`.
 
-## The amplifier core — always there
+## The amplifier core — never switched off
 
-Six datapoints, directly under the device node. These exist on every device and are the ones most
-scripts use.
+Six datapoints, directly under the device node, and the ones most scripts use. They cannot be switched
+off; a device gets those it has — a speaker has no sound program, some soundbars no sleep timer.
 
 | Datapoint | What it does |
 |---|---|
@@ -130,8 +130,9 @@ the device declares a way to set it.
 
 ## `multiroom` — zones and groups
 
-- **Zones:** `multiroom.zone2` … `zone4`, each with its own power, volume, input and player block.
-  Zone 4 is deliberately thin — power, input, sleep and scene names is all any model offers there.
+- **Zones:** `multiroom.zone2` … `zone4`, each with its own power, input, scenes and player block, zones 2
+  and 3 also with volume and mute. Zone 4 is deliberately thin — power, input, sleep and scenes is all any
+  model offers there.
 - **All zones at once:** `multiroom.masterPower`, `multiroom.party`, `multiroom.partyVolumeUp` /
   `Down`
 - **Zone B:** `multiroom.zoneB.*` on receivers with a second speaker zone, including

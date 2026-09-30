@@ -27,8 +27,9 @@ fehlt.
 Zwei Receiver desselben Alters können sich unterscheiden, weil der Adapter **nur anlegt, was das
 Gerät bestätigt**. Ein paar Fälle, die regelmäßig Fragen auslösen:
 
-- **Zonen.** Zone 2, 3 und 4 erscheinen nur, wenn das Gerät für sie antwortet. Zone 4 ist Power,
-  Eingang, Sleep und Szenennamen — mehr nicht, auf keinem Modell.
+- **Zonen.** Zone 2, 3 und 4 erscheinen nur, wenn das Gerät für sie antwortet. Zone 4 ist die kleine:
+  Power, Eingang, Sleep, ihre Szenen und der Player-Block für das, was sie spielt — keine Lautstärke und kein
+  Stummschalten, auf keinem Modell.
 - **Eingänge.** Das Auswahlmenü enthält die Liste, die dein Receiver meldet, nicht einen Katalog von
   allem, was Yamaha je ausgeliefert hat. Buchsen, die du am Gerät oder in der MusicCast-App
   umbenannt hast, erscheinen unter **deinem** Namen — auch eine spätere Umbenennung, bei der

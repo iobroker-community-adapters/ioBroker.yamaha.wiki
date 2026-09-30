@@ -88,8 +88,8 @@ Beispiel `Guarded` für „im jetzigen Zustand nicht möglich“.
 1. Ist die Zone eingeschaltet? `multiroom.zoneN.power`.
 2. Antwortet das Gerät für diese Zone überhaupt? Hat die Zone keine Datenpunkte, hat das Gerät sie
    nicht bestätigt.
-3. Zone 4 bietet auf jedem Modell Power, Eingang, Sleep und Szenennamen — mehr nicht. Das liegt am
-   Gerät.
+3. Zone 4 hat Power, Eingang, Sleep, ihre Szenen und einen Player-Block — keine Lautstärke und kein
+   Stummschalten, auf keinem Modell. Das liegt am Gerät.
 
 ## „Zwei Adapter streiten sich um meinen Receiver"
 

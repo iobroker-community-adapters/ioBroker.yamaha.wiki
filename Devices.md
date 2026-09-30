@@ -23,7 +23,7 @@ Read on if you want to know what your device class can do, or why a datapoint yo
 
 Two receivers of the same age can differ, because the adapter creates **only what the device confirms**. A few examples that regularly cause questions:
 
-- **Zones.** Zone 2, 3 and 4 only appear if the device answers for them. Zone 4 is power, input, sleep and scene names — nothing else, on any model.
+- **Zones.** Zone 2, 3 and 4 only appear if the device answers for them. Zone 4 is the small one: power, input, sleep, its scenes and the player block for what it plays — no volume and no mute, on any model.
 - **Inputs.** The dropdown contains the list your receiver declares, not a catalogue of everything Yamaha ever shipped. Sockets you renamed on the device or in the MusicCast app show up under **your** name — a later rename too, at the next connection; the value written underneath stays the protocol value, so scripts keep working. The device's own name follows the app the same way.
 - **Sound programs.** Same principle — the list comes from the device.
 - **Tuner.** DAB, FM, AM and HD Radio are separate abilities. A device without DAB has no `tuner.dab` folder.

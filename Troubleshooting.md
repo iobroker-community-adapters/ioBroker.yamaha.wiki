@@ -84,7 +84,7 @@ possible in the current state".
 1. Is the zone switched on? `multiroom.zoneN.power`.
 2. Does the device answer for that zone at all? If the zone has no datapoints, the device did not
    confirm it.
-3. Zone 4 offers power, input, sleep and scene names on any model — nothing else. That is the device.
+3. Zone 4 has power, input, sleep, its scenes and a player block — no volume and no mute, on any model. That is the device.
 
 ## "Two adapters are fighting over my receiver"
 
