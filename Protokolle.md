@@ -44,12 +44,23 @@ MusicCast legt Medien, Tuner-Details und Multiroom obendrauf.
 
 ## Wenn eines davon nicht mehr antwortet
 
-Fällt ein Protokoll aus, während die anderen weiterlaufen, übernimmt ein verbliebenes jeden
-Datenpunkt, den es **gleich** bedienen kann — gleicher Typ, gleiche Einheit, gleiche Werte —, damit
-Ein/Aus, Lautstärke oder ein HDMI-Ausgang weiter funktionieren. Datenpunkte, die nur das ausgefallene
-Protokoll richtig bedient (zum Beispiel eine Eingangsliste in anderer Schreibweise), warten auf es;
-ein Wert, den du in der Zeit schreibst, wird nicht gesendet. Kommt das Protokoll zurück, geht alles
-wieder an das, das es am besten bedient.
+Der Adapter lernt **einmal**, welches Protokoll welchen Datenpunkt bedient, und behält das — ein
+Receiver ändert nicht, was er kann. Fällt ein Protokoll aus, oder alle, weil der Receiver stromlos
+ist, ändert sich kein Datenpunkt: nichts wird neu geschrieben, keine Liste geleert, nichts wandert zu
+einem anderen Protokoll.
+
+Ein Wert, den du schreibst, während das zuständige Protokoll nicht verbunden ist, oder den der
+Receiver darüber ablehnt, geht über ein anderes Protokoll, das ihn **gleich** versteht — gleicher Typ,
+gleiche Einheit, gleiche Werte. Gibt es keines, wird er nicht gesendet. Ein Tastendruck oder ein
+Schritt wird nie ein zweites Mal gesendet.
+
+## Wann der Adapter den Receiver neu einliest
+
+Nach einem Adapter-Update und nach einem Firmware-Update des Receivers. Bei einem Firmware-Update steht
+im Log `new firmware found (alt → neu) — reading the receiver again, this can take a few minutes` und
+danach die gewohnte `ready`-Zeile. Eingelesen wird bei eingeschaltetem Receiver — bis dahin bleibt
+jeder Datenpunkt, wie er ist. Nur dieses Einlesen darf einen Datenpunkt entfernen, den der Receiver
+nicht mehr hat.
 
 ## Welche sind bei deinem Gerät aktiv?
 

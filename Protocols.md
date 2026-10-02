@@ -43,11 +43,20 @@ media, tuner detail and multiroom on top.
 
 ## When one of them stops answering
 
-If one protocol drops while the others keep running, a surviving protocol takes over every
-datapoint it can serve **the same way** — same type, same unit, same values — so power, volume or an
-HDMI output keep working. Datapoints only the dropped protocol can serve correctly (for example an
-input list in another spelling) wait for it; a value written to them in the meantime is not sent.
-When the protocol returns, everything goes back to the one that serves it best.
+The adapter learns **once** which protocol serves which datapoint, and keeps it — a receiver does not
+change what it can. When one protocol drops, or all of them because the receiver lost power, no
+datapoint changes: nothing is rewritten, no list is emptied, and nothing moves to another protocol.
+
+A value you write while the protocol that serves it is offline, or that the receiver refuses over it,
+goes out over another protocol that understands it **the same way** — same type, same unit, same
+values. Where none does, it is not sent. A key press or a step is never sent a second time.
+
+## When the adapter reads the receiver again
+
+After an adapter update, and after a firmware update of the receiver. For a firmware update the log
+says `new firmware found (old → new) — reading the receiver again, this can take a few minutes`, and
+later the usual `ready` line. The adapter reads with the receiver switched on — until then, every
+datapoint stays as it is. Only this read may remove a datapoint the receiver no longer has.
 
 ## Which ones are active at your device?
 
