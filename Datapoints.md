@@ -94,7 +94,9 @@ place per source.
   (an album, a playlist) where the device allows it
 - **Per source:** `player.netPlayer.*` (favourites, recent, playlists, and `player.netPlayer.playError` /
   `player.netPlayer.playMessage` — the device's own report why something did not play), `player.cd.*` (the drive),
-  `player.bluetooth.*` (pairing), `player.airplay.*`
+  `player.bluetooth.*` (pairing), `player.airplay.*`, and on receivers with YNCA one block per network source —
+  `player.netRadio.*`, `player.server.*`, `player.usb.*`, `player.napster.*`, `player.spotify.*`: `preset` recalls the
+  source's stored favourite by number, `presetSave` stores what plays, `player.netRadio.bookmark` bookmarks the station
 - **Lists as single datapoints:** every favourite, recent item and playlist is a folder of its own —
   `player.netPlayer.favourites.1.name` / `.input`, `player.netPlayer.recentItems.1.name` and
   `player.netPlayer.recentItems.1.input`,

@@ -96,7 +96,10 @@ Tuner, Spotify, ein Server oder das CD-Laufwerk ist. Du musst nicht je Quelle wo
   Ordner ab (ein Album, eine Playlist), wo das Gerät es erlaubt
 - **Je Quelle:** `player.netPlayer.*` (Favoriten, zuletzt gehört, Playlisten, dazu `player.netPlayer.playError` /
   `player.netPlayer.playMessage` — die eigene Meldung des Geräts, warum etwas nicht spielt), `player.cd.*` (das
-  Laufwerk), `player.bluetooth.*` (Kopplung), `player.airplay.*`
+  Laufwerk), `player.bluetooth.*` (Kopplung), `player.airplay.*`, und auf Receivern mit YNCA ein Block je
+  Netzwerkquelle — `player.netRadio.*`, `player.server.*`, `player.usb.*`, `player.napster.*`, `player.spotify.*`:
+  `preset` ruft den gespeicherten Favoriten der Quelle per Nummer ab, `presetSave` speichert, was gerade spielt,
+  `player.netRadio.bookmark` merkt den Sender vor
 - **Listen als einzelne Datenpunkte:** jeder Favorit, jeder zuletzt gehörte Eintrag und jede Playlist
   ist ein eigener Ordner — `player.netPlayer.favourites.1.name` / `.input`,
   `player.netPlayer.recentItems.1.name` und `player.netPlayer.recentItems.1.input`,
