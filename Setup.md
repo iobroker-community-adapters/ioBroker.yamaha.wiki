@@ -43,7 +43,7 @@ is in the [adapter documentation](https://github.com/iobroker-community-adapters
 device's model and the end of its serial number** (`rx-v6a-1a2b`), decided once and never changed —
 what you type is the display name, so renaming never costs you datapoints, history or VIS bindings.
 
-## The XML query interval
+## The setting "XML query interval (seconds)"
 
 The XML protocol reports no changes on its own, so the adapter asks for them every so often — every 60 seconds by default, adjustable from 30 to 300. On receivers from before 2010 that covers every value; on receivers that also speak YNCA or MusicCast it only covers the few datapoints XML serves, everything else arrives at once.
 

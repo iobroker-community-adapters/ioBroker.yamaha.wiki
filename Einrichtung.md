@@ -57,7 +57,7 @@ Modell des Geräts und das Ende seiner Seriennummer** (`rx-v6a-1a2b`), einmal fe
 geändert — was du eintippst, ist der Anzeigename; eine Umbenennung kostet dich also nie Datenpunkte,
 Verläufe oder VIS-Verknüpfungen.
 
-## Das XML-Abfrageintervall
+## Die Einstellung „XML-Abfrageintervall (Sekunden)"
 
 Das XML-Protokoll meldet Änderungen nicht von selbst, deshalb fragt der Adapter sie in Abständen ab —
 standardmäßig alle 60 Sekunden, einstellbar von 30 bis 300. Bei Receivern von vor 2010 betrifft das alle
