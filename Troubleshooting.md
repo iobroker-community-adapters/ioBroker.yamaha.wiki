@@ -119,7 +119,7 @@ somewhere else, the log says so once (`… answers at 192.168.1.20 now, the devi
 **diagnostics report**: instance settings → tab **Expert** → pick the receiver → **Create diagnostics
 report**. The adapter reads the receiver over every protocol it speaks — read only, nothing is changed —
 and saves one file with what it can do, what it answers, its datapoints and the adapter's recent log
-lines, debug included. Addresses, serial numbers, network and room names are replaced by markers before
+lines, debug included. Addresses, serial numbers, network, room and input names are replaced by markers before
 the file leaves the adapter, also for a receiver that is not connected; the adapter keeps no copy. In the
 file, `complete` says whether the read ran to its end, and `failed` lists the questions the receiver did
 not answer. The report needs a running instance — the tab says so when it is stopped.

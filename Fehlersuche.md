@@ -127,7 +127,7 @@ einen **Diagnosebericht** an: Instanz-Einstellungen → Reiter **Experte** → R
 **Diagnosebericht erstellen**. Der Adapter liest den Receiver über jedes Protokoll, das er spricht — nur
 lesend, nichts wird geändert — und speichert eine Datei mit dem, was er kann, was er antwortet, seinen
 Datenpunkten und den letzten Logzeilen des Adapters, debug eingeschlossen. Adressen, Seriennummern,
-Netz- und Raumnamen werden durch Platzhalter ersetzt, bevor die Datei den Adapter verlässt, auch bei
+Netz-, Raum- und Eingangsnamen werden durch Platzhalter ersetzt, bevor die Datei den Adapter verlässt, auch bei
 einem Receiver, der gerade nicht verbunden ist; der Adapter behält keine Kopie. In der Datei sagt
 `complete`, ob das Lesen bis zum Ende lief, und `failed` nennt die Fragen, auf die der Receiver nicht
 geantwortet hat. Der Bericht braucht eine laufende Instanz — der Reiter sagt es, wenn sie gestoppt ist.
