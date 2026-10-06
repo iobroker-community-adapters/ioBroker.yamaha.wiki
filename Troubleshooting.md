@@ -124,6 +124,12 @@ the file leaves the adapter, also for a receiver that is not connected; the adap
 file, `complete` says whether the read ran to its end, and `failed` lists the questions the receiver did
 not answer. The report needs a running instance — the tab says so when it is stopped.
 
+The report also shows what happened **before** it, so it helps for a receiver that is off right now: what each
+protocol sent and received over the last minutes, the last commands with the protocol that took them (and why another
+one was tried), when the receiver went offline and why each protocol stopped, and who served which datapoint at its
+last connection. The adapter keeps this in memory only — it starts empty after an instance restart, so make the report
+before restarting.
+
 Then describe what you did and what you expected. Without a report, include the **exact model name**,
 the **adapter version**, the contents of `<device>.info.transports.*` and the relevant part of the
 ioBroker log — set the instance log level to `debug` first, reproduce the problem, then set it back.

@@ -132,6 +132,12 @@ einem Receiver, der gerade nicht verbunden ist; der Adapter behält keine Kopie.
 `complete`, ob das Lesen bis zum Ende lief, und `failed` nennt die Fragen, auf die der Receiver nicht
 geantwortet hat. Der Bericht braucht eine laufende Instanz — der Reiter sagt es, wenn sie gestoppt ist.
 
+Der Bericht zeigt auch, was **davor** geschah — er hilft also auch bei einem Receiver, der gerade aus ist: was jedes
+Protokoll in den letzten Minuten gesendet und empfangen hat, die letzten Befehle mit dem Protokoll, das sie
+übernommen hat (und warum ein anderes versucht wurde), seit wann der Receiver offline ist und warum jedes Protokoll
+aufgehört hat, und wer bei der letzten Verbindung welchen Datenpunkt bedient hat. Der Adapter hält das nur im
+Speicher — nach einem Neustart der Instanz ist es leer, also den Bericht vor dem Neustart erstellen.
+
 Beschreib dann, was du getan und was du erwartet hast. Ohne Bericht gib den **genauen Modellnamen**, die
 **Adapter-Version**, den Inhalt von `<gerät>.info.transports.*` und den passenden Teil des ioBroker-Logs
 an — stell die Instanz vorher auf Log-Stufe `debug`, erzeuge das Problem, stell sie danach zurück.
