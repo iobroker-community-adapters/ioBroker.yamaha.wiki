@@ -66,7 +66,8 @@ alles andere kommt sofort.
 
 ## Die Einstellung „Netzwerk-Interface"
 
-Diese Einstellung bestimmt, über welche Netzwerkkarte die **Suche** rausgeht. Wenn du mehrere
-Netzwerkkarten hast und die Suche nichts findet, ist das Benennen der richtigen Karte hier meist die
-Lösung. Der daneben angezeigte MusicCast-Ereignisport ist vom Protokoll festgelegt und lässt sich nicht
-ändern.
+Diese Einstellung bestimmt, welche Netzwerkkarte der Adapter nutzt — die **Suche**, jede Verbindung zu
+einem Receiver und den MusicCast-Ereignisport. Wenn du mehrere Netzwerkkarten hast und die Suche nichts
+findet, ist das Benennen der richtigen Karte hier meist die Lösung. Eine Adresse, die dieser Rechner
+nicht hat, wird mit einer Warnung im Log übergangen, und der Adapter nutzt jede Karte. Der daneben
+angezeigte MusicCast-Ereignisport ist vom Protokoll festgelegt und lässt sich nicht ändern.

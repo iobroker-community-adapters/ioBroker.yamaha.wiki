@@ -49,4 +49,4 @@ The XML protocol reports no changes on its own, so the adapter asks for them eve
 
 ## The network interface setting
 
-This setting decides which network card the **search** leaves through. If you have several network cards and the search finds nothing, naming the right one here usually fixes it. The MusicCast event port shown next to it is fixed by the protocol and cannot be changed.
+This setting decides which network card the adapter uses — the **search**, every connection to a receiver and the MusicCast event port. If you have several network cards and the search finds nothing, naming the right one here usually fixes it. An address this machine does not have is ignored with one warning in the log, and the adapter uses every card. The MusicCast event port shown next to it is fixed by the protocol and cannot be changed.

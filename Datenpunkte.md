@@ -24,7 +24,7 @@ yamaha.0.<Modell>-<Ende der Seriennummer>   z. B. yamaha.0.rx-v6a-1a2b
 ├── scene.*         Szenen-Aufruf und Szenen-Liste
 ├── hdmi.*          HDMI-Ausgänge, Lippensynchronisation
 ├── remote.*        die Bildschirm-Fernbedienung (Cursor, Menü)
-└── advanced.*      Setup-Ebene: Maximallautstärke, Eingangsnamen, Lautsprecher
+└── advanced.*      Setup-Ebene: Maximallautstärke, Lautsprecher
 ```
 
 Zonen wiederholen dieselbe Form: `multiroom.zone2.volume`, `multiroom.zone2.volumeUp`,
@@ -43,9 +43,9 @@ Soundbar keinen Sleep-Timer.
 | `power` | ein / aus |
 | `volume` | wie laut, **in der Skala, die dein Receiver selbst anzeigt** — siehe Kasten unten |
 | `mute` | stumm ja/nein — auch ja, solange der Receiver nur leiser stellt (−20 / −40 dB) |
-| `input` | die Quelle; das Auswahlmenü trägt die Namen, die **du** den Buchsen am Gerät gegeben hast |
+| `input` | die Quelle; das Auswahlmenü trägt die Namen, die **du** den Buchsen am Gerät gegeben hast — auf jedem Protokoll, und eine Umbenennung am Gerät erscheint im laufenden Betrieb |
 | `soundProgram` | das Klangprogramm / der DSP-Modus |
-| `sleep` | Einschlaf-Timer — die festen Stufen des Receivers (Off, 30 min …); ein reines MusicCast-Gerät zählt Minuten |
+| `sleep` | Einschlaf-Timer — ein Auswahlmenü mit den festen Stufen des Receivers (Off, 30 min … 120 min), auf jedem Receiver gleich |
 
 Daneben, wo das Gerät sie hat:
 
@@ -96,7 +96,7 @@ Tuner, Spotify, ein Server oder das CD-Laufwerk ist. Du musst nicht je Quelle wo
   Ordner ab (ein Album, eine Playlist), wo das Gerät es erlaubt
 - **Je Quelle:** `player.netPlayer.*` (Favoriten, zuletzt gehört, Playlisten, dazu `player.netPlayer.playError` /
   `player.netPlayer.playMessage` — die eigene Meldung des Geräts, warum etwas nicht spielt), `player.cd.*` (das
-  Laufwerk), `player.bluetooth.*` (Kopplung), `player.airplay.*`, und auf Receivern mit YNCA ein Block je
+  Laufwerk, auch auf MusicCast-Receivern mit CD-Laufwerk), `player.bluetooth.*` (Kopplung), `player.airplay.*`, und auf Receivern mit YNCA ein Block je
   Netzwerkquelle — `player.netRadio.*`, `player.server.*`, `player.usb.*`, `player.napster.*`, `player.spotify.*`:
   `preset` ruft den gespeicherten Favoriten der Quelle per Nummer ab, `presetSave` speichert, was gerade spielt,
   `player.netRadio.bookmark` merkt den Sender vor
@@ -132,17 +132,20 @@ Verarbeitungs-Schalter (`sound.direct`, `sound.pureDirect`, `sound.enhancer`, `s
 `sound.adaptiveDrc`, `sound.clearVoice`, `sound.surroundDecoder`, `sound.surround3d`), die
 MusicCast-Link-Einstellungen (`sound.linkControl`, `linkAudioDelay`, `linkAudioQuality`) und — auf
 MusicCast-Geräten — das aktuelle Audio-Signal unter `sound.signal.*` (Format, Bitrate, Abtastrate).
-Beschreibbar ist jeder davon, wo das Gerät einen Weg zum Setzen meldet.
+Beschreibbar ist jeder davon, wo das Gerät einen Weg zum Setzen meldet. Bässe und Höhen sind auf jedem
+Protokoll Dezibel; auf einem reinen MusicCast-Gerät behält `sound.subwooferTrim` die eigenen Stufen des
+Geräts, weil die Größe einer Stufe je Modell anders ist und keine Spezifikation sie nennt.
+`sound.adaptiveDrc` ist ein Schalter.
 
 ## `multiroom` — Zonen und Gruppen
 
-- **Zonen:** `multiroom.zone2` … `zone4`, jede mit eigenem Power, Eingang, Szenen und Player-Block, Zone 2
-  und 3 auch mit Lautstärke und Stummschalten. Zone 4 ist bewusst dünn — Power, Eingang, Sleep und Szenen
+- **Zonen:** `multiroom.zone2` … `zone4`, jede mit eigenem Power, Eingang, Szenen und Player-Block (eine
+  Zone ohne Medien-Eingang bekommt keinen Player-Block), Zone 2 und 3 auch mit Lautstärke und Stummschalten. Zone 4 ist bewusst dünn — Power, Eingang, Sleep und Szenen
   ist alles, was irgendein Modell dort anbietet.
 - **Alle Zonen auf einmal:** `multiroom.masterPower`, `multiroom.party`, `multiroom.partyVolumeUp` /
   `Down`
-- **Zone B:** `multiroom.zoneB.*` auf Receivern mit einer zweiten Lautsprecher-Zone, samt
-  `volumeSync`, wo das Gerät es anbietet
+- **Zone B:** `multiroom.zoneB.*` auf Receivern mit einer zweiten Lautsprecher-Zone — benannt wie jede
+  Zone (`power`, `mute`, `volume`, `zoneName`), dazu `volumeSync`, wo das Gerät es anbietet
 - **MusicCast-Gruppe:** `multiroom.group.*` — Rolle (Server, Client oder keine, so wie die Gruppe
   wirklich ist), Name (beschreibbar), `multiroom.group.status` (baut auf, läuft, löst auf), verbundene
   Geräte, `linkDevice` und `leave` zum Bilden und Auflösen von Gruppen. Beim Verbinden wird die
@@ -153,11 +156,11 @@ Beschreibbar ist jeder davon, wo das Gerät einen Weg zum Setzen meldet.
 
 | Ordner | Was drin ist |
 |---|---|
-| `scene` | `scene.recall` (beschreibbar per Nummer oder Titel), `scene.list` als JSON mit allen Plätzen und je Szenentitel ein Datenpunkt: `scene.title1`, `scene.title2`, `scene.title3`, `scene.title4`, `scene.title5`, `scene.title6`, `scene.title7`, `scene.title8`, `scene.title9`, `scene.title10`, `scene.title11`, `scene.title12` |
+| `scene` | `scene.recall` (beschreibbar per Nummer oder Titel; eine Szene ohne Titel zeigt ihre Nummer), `scene.list` als JSON mit allen Plätzen und je Szene mit Titel ein Datenpunkt: `scene.title1`, `scene.title2`, `scene.title3`, `scene.title4` … |
 | `clock` | Uhr und Wecker der MusicCast-Radiowecker: Zeitabgleich, 12-/24-Stunden-Anzeige und der Wecker — schreibbar, wo das Gerät es annimmt |
 | `hdmi` | die HDMI-Ausgänge und Standby-Through |
 | `remote` | `remote.cursor` und `remote.menu` — die Bildschirm-Fernbedienung: hoch, runter, links, rechts, OK, zurück, Home; Zonen mit eigener Fernbedienung tragen sie unter `multiroom.zone2.remote.*` |
-| `advanced` | Werte der Setup-Ebene: `advanced.maxVolume`, `advanced.inputNames.*`, Lautsprecher-Einstellungen (`advanced.speakers.*`, Lautsprecher A/B, Muster), `advanced.irSensor`, `advanced.displayBrightness`, Auto-Standby |
+| `advanced` | Werte der Setup-Ebene: `advanced.maxVolume`, Lautsprecher-Einstellungen (`advanced.speakers.*`, Lautsprecher A/B, Muster), `advanced.irSensor`, `advanced.displayBrightness`, Auto-Standby |
 
 ## Ganze Gruppen abschalten
 

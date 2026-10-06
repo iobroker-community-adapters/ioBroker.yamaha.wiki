@@ -12,8 +12,8 @@ sich überhaupt melden.
 1. **Ein Receiver von vor ca. 2010 meldet sich nie.** Trag ihn von Hand ein: Instanz-Einstellungen →
    **+** → IP-Adresse eingeben. Das ist für diese Generation der normale Weg, kein Notbehelf.
 2. **Mehrere Netzwerkkarten?** Stell in den Instanz-Einstellungen das **Netzwerk-Interface** auf
-   die, die im selben Netz wie der Receiver liegt. Sonst geht die Suche womöglich über die falsche
-   Karte raus.
+   die, die im selben Netz wie der Receiver liegt. Die Suche und jede Verbindung zu einem Receiver
+   nutzen dann diese Karte; sonst geht die Suche womöglich über die falsche raus.
 3. **Receiver in einem anderen Subnetz oder VLAN?** Die Suche geht nicht über die Grenze. Von Hand
    eintragen.
 4. **Ist er überhaupt erreichbar?** Ping den Receiver vom ioBroker-Host aus. Scheitert das, ist es
@@ -122,11 +122,16 @@ antworten, sagt das Log es einmal (`… answers at 192.168.1.20 now, the device 
 
 ## Hilfe bekommen
 
-Mach ein [Issue](https://github.com/iobroker-community-adapters/ioBroker.yamaha/issues) auf und gib
-immer an:
+Mach ein [Issue](https://github.com/iobroker-community-adapters/ioBroker.yamaha/issues) auf und häng
+einen **Diagnosebericht** an: Instanz-Einstellungen → Reiter **Experte** → Receiver wählen →
+**Diagnosebericht erstellen**. Der Adapter liest den Receiver über jedes Protokoll, das er spricht — nur
+lesend, nichts wird geändert — und speichert eine Datei mit dem, was er kann, was er antwortet, seinen
+Datenpunkten und den letzten Logzeilen des Adapters, debug eingeschlossen. Adressen, Seriennummern,
+Netz- und Raumnamen werden durch Platzhalter ersetzt, bevor die Datei den Adapter verlässt, auch bei
+einem Receiver, der gerade nicht verbunden ist; der Adapter behält keine Kopie. In der Datei sagt
+`complete`, ob das Lesen bis zum Ende lief, und `failed` nennt die Fragen, auf die der Receiver nicht
+geantwortet hat. Der Bericht braucht eine laufende Instanz — der Reiter sagt es, wenn sie gestoppt ist.
 
-1. den **genauen Modellnamen** deines Geräts,
-2. die **Adapter-Version**,
-3. den Inhalt von `<gerät>.info.transports.*`,
-4. den passenden Teil des ioBroker-Logs — stell die Instanz vorher auf Log-Stufe `debug`, erzeuge das
-   Problem, stell sie danach zurück.
+Beschreib dann, was du getan und was du erwartet hast. Ohne Bericht gib den **genauen Modellnamen**, die
+**Adapter-Version**, den Inhalt von `<gerät>.info.transports.*` und den passenden Teil des ioBroker-Logs
+an — stell die Instanz vorher auf Log-Stufe `debug`, erzeuge das Problem, stell sie danach zurück.

@@ -94,7 +94,7 @@ touches the other one — you do the move yourself.
 ## Coming from 1.x, 2.x or 3.0
 
 Update normally. The adapter announces each tree change with a dialog and cleans up behind itself.
-Four changes are worth knowing:
+Five changes are worth knowing:
 
 - **2.2.0** — `player.elapsedTime` and `player.totalTime` became numbers in seconds. The readable
   form (`1:23`) moved to `player.elapsedTimeText` and `player.totalTimeText`.
@@ -115,6 +115,13 @@ Four changes are worth knowing:
   3.0: `0` play, `1` stop, `2` pause). A script that compares the number needs the new codes; one that
   presses `player.play` / `pause` / `stop` is not affected. `player.source` shows the input's name
   (`NET RADIO`, `Spotify`) on MusicCast devices too, where it used to carry MusicCast's id (`net_radio`).
+- **3.3.0** — every datapoint looks the same whichever protocol serves it. `sound.adaptiveDrc` is a
+  switch (`Auto` → `true`; a script that writes `Auto` keeps working). `sleep` is a dropdown on every
+  receiver — on a MusicCast-only device it held minutes until now (`30` → `30 min`). Bass and treble are
+  decibels everywhere. The `advanced.inputNames.*` datapoints are gone: the input names are the labels of
+  the `input` dropdown, on every protocol. Zone B's name moves from `multiroom.zoneB.name` to
+  `multiroom.zoneB.zoneName`, like every zone's. The first start reads each receiver again, which can take
+  a few minutes per receiver.
 
 ## Still stuck?
 

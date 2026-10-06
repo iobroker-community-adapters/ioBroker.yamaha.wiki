@@ -96,7 +96,7 @@ fasst den anderen nie an — den Umzug machst du selbst.
 ## Von 1.x, 2.x oder 3.0
 
 Ganz normal updaten. Der Adapter meldet jede Baum-Änderung mit einem Dialog und räumt hinter sich
-auf. Vier Änderungen sind es wert, sie zu kennen:
+auf. Fünf Änderungen sind es wert, sie zu kennen:
 
 - **2.2.0** — `player.elapsedTime` und `player.totalTime` wurden Zahlen in Sekunden. Die lesbare Form
   (`1:23`) steht seither in `player.elapsedTimeText` und `player.totalTimeText`.
@@ -120,6 +120,14 @@ auf. Vier Änderungen sind es wert, sie zu kennen:
   das `player.play` / `pause` / `stop` drückt, ist nicht betroffen. `player.source` zeigt auch auf
   MusicCast-Geräten den Namen des Eingangs (`NET RADIO`, `Spotify`), wo bisher die MusicCast-Kennung
   (`net_radio`) stand.
+- **3.3.0** — jeder Datenpunkt sieht gleich aus, egal welches Protokoll ihn bedient.
+  `sound.adaptiveDrc` ist ein Schalter (`Auto` → `true`; ein Skript, das `Auto` schreibt, funktioniert
+  weiter). `sleep` ist auf jedem Receiver ein Auswahlmenü — auf einem reinen MusicCast-Gerät standen
+  bisher Minuten darin (`30` → `30 min`). Bässe und Höhen sind überall Dezibel. Die Datenpunkte
+  `advanced.inputNames.*` fallen weg: die Eingangsnamen sind die Beschriftungen des `input`-Auswahlmenüs,
+  auf jedem Protokoll. Der Name von Zone B zieht von `multiroom.zoneB.name` nach
+  `multiroom.zoneB.zoneName`, wie bei jeder Zone. Der erste Start liest jeden Receiver neu ein, das kann
+  je Receiver ein paar Minuten dauern.
 
 ## Kommst du nicht weiter?
 

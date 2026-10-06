@@ -12,7 +12,8 @@ that announce themselves at all.
 1. **A receiver from before ~2010 never announces itself.** Add it by hand: instance settings → **+**
    → enter the IP address. This is the normal way for that generation, not a workaround.
 2. **Several network cards?** Set the **network interface** in the instance settings to the one that
-   sits in the same network as the receiver. Without it the search may leave through the wrong card.
+   sits in the same network as the receiver. The search and every connection to a receiver then use that
+   card; without it the search may leave through the wrong one.
 3. **Receiver in another subnet or VLAN?** The search does not cross the border. Add it by hand.
 4. **Is it reachable at all?** Ping the receiver from the ioBroker host. If that fails, it is a
    network problem, not an adapter problem.
@@ -114,11 +115,15 @@ somewhere else, the log says so once (`… answers at 192.168.1.20 now, the devi
 
 ## Getting help
 
-[Open an issue](https://github.com/iobroker-community-adapters/ioBroker.yamaha/issues) and always
-include:
+[Open an issue](https://github.com/iobroker-community-adapters/ioBroker.yamaha/issues) and attach a
+**diagnostics report**: instance settings → tab **Expert** → pick the receiver → **Create diagnostics
+report**. The adapter reads the receiver over every protocol it speaks — read only, nothing is changed —
+and saves one file with what it can do, what it answers, its datapoints and the adapter's recent log
+lines, debug included. Addresses, serial numbers, network and room names are replaced by markers before
+the file leaves the adapter, also for a receiver that is not connected; the adapter keeps no copy. In the
+file, `complete` says whether the read ran to its end, and `failed` lists the questions the receiver did
+not answer. The report needs a running instance — the tab says so when it is stopped.
 
-1. the **exact model name** of your device,
-2. the **adapter version**,
-3. the contents of `<device>.info.transports.*`,
-4. the relevant part of the ioBroker log — set the instance log level to `debug` first, reproduce the
-   problem, then set it back.
+Then describe what you did and what you expected. Without a report, include the **exact model name**,
+the **adapter version**, the contents of `<device>.info.transports.*` and the relevant part of the
+ioBroker log — set the instance log level to `debug` first, reproduce the problem, then set it back.

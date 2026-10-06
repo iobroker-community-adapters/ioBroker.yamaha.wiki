@@ -24,7 +24,7 @@ yamaha.0.<model>-<end of serial>          e.g. yamaha.0.rx-v6a-1a2b
 ├── scene.*         scene recall and the scene list
 ├── hdmi.*          HDMI outputs, lip sync
 ├── remote.*        the on-screen remote (cursor, menu)
-└── advanced.*      setup-level: maximum volume, input names, speakers
+└── advanced.*      setup-level: maximum volume, speakers
 ```
 
 Zones repeat the same shape: `multiroom.zone2.volume`, `multiroom.zone2.volumeUp`, `multiroom.zone2.volumeDown`,
@@ -41,9 +41,9 @@ off; a device gets those it has — a speaker has no sound program, some soundba
 | `power` | on / off |
 | `volume` | how loud, **in the scale your receiver itself shows** — see the box below |
 | `mute` | muted yes/no — also yes while the receiver only lowers the sound (−20 / −40 dB) |
-| `input` | the source; the dropdown carries the names **you** gave the sockets on the device |
+| `input` | the source; the dropdown carries the names **you** gave the sockets on the device — on every protocol, and a rename on the device shows up while the adapter runs |
 | `soundProgram` | the sound program / DSP mode |
-| `sleep` | sleep timer — the receiver's own steps (Off, 30 min …); a MusicCast-only device counts minutes |
+| `sleep` | sleep timer — a dropdown of the receiver's fixed steps (Off, 30 min … 120 min), the same on every receiver |
 
 Next to them, where the device has them:
 
@@ -93,7 +93,8 @@ place per source.
   `Bookmarks>Radio Paradise` in one write; on MusicCast devices `player.browse.playLine` plays a whole folder
   (an album, a playlist) where the device allows it
 - **Per source:** `player.netPlayer.*` (favourites, recent, playlists, and `player.netPlayer.playError` /
-  `player.netPlayer.playMessage` — the device's own report why something did not play), `player.cd.*` (the drive),
+  `player.netPlayer.playMessage` — the device's own report why something did not play), `player.cd.*` (the drive, on
+  MusicCast receivers with a CD drive too),
   `player.bluetooth.*` (pairing), `player.airplay.*`, and on receivers with YNCA one block per network source —
   `player.netRadio.*`, `player.server.*`, `player.usb.*`, `player.napster.*`, `player.spotify.*`: `preset` recalls the
   source's stored favourite by number, `presetSave` stores what plays, `player.netRadio.bookmark` bookmarks the station
@@ -128,17 +129,19 @@ Tone controls (`sound.bass`, `sound.treble`, `sound.subwooferTrim`, `sound.balan
 `sound.clearVoice`, `sound.surroundDecoder`, `sound.surround3d`), the MusicCast Link settings
 (`sound.linkControl`, `linkAudioDelay`, `linkAudioQuality`) and — on MusicCast devices — the current
 audio signal under `sound.signal.*` (format, bitrate, sample rate). Each of them is writable where
-the device declares a way to set it.
+the device declares a way to set it. Bass and treble are decibels on every protocol; on a MusicCast-only device
+`sound.subwooferTrim` keeps the device's own steps, because the size of a step differs by model and no
+specification names it. `sound.adaptiveDrc` is a switch.
 
 ## `multiroom` — zones and groups
 
-- **Zones:** `multiroom.zone2` … `zone4`, each with its own power, input, scenes and player block, zones 2
-  and 3 also with volume and mute. Zone 4 is deliberately thin — power, input, sleep and scenes is all any
+- **Zones:** `multiroom.zone2` … `zone4`, each with its own power, input, scenes and player block (a zone
+  that has no media input gets no player block), zones 2 and 3 also with volume and mute. Zone 4 is deliberately thin — power, input, sleep and scenes is all any
   model offers there.
 - **All zones at once:** `multiroom.masterPower`, `multiroom.party`, `multiroom.partyVolumeUp` /
   `Down`
-- **Zone B:** `multiroom.zoneB.*` on receivers with a second speaker zone, including
-  `volumeSync` where the device offers it
+- **Zone B:** `multiroom.zoneB.*` on receivers with a second speaker zone — named like every zone
+  (`power`, `mute`, `volume`, `zoneName`), plus `volumeSync` where the device offers it
 - **MusicCast group:** `multiroom.group.*` — role (server, client or none, as the group really is),
   name (writable), `multiroom.group.status` (building, working, deleting), linked devices, `linkDevice`
   and `leave` to build and break groups. Linking switches the joining zone to MusicCast Link; a group
@@ -149,11 +152,11 @@ the device declares a way to set it.
 
 | Folder | What is in it |
 |---|---|
-| `scene` | `scene.recall` (writable by number or title), `scene.list` as JSON with every slot, and one datapoint per scene title: `scene.title1`, `scene.title2`, `scene.title3`, `scene.title4`, `scene.title5`, `scene.title6`, `scene.title7`, `scene.title8`, `scene.title9`, `scene.title10`, `scene.title11`, `scene.title12` |
+| `scene` | `scene.recall` (writable by number or title; a scene without a title shows its number), `scene.list` as JSON with every slot, and one datapoint per scene that has a title: `scene.title1`, `scene.title2`, `scene.title3`, `scene.title4` … |
 | `clock` | the clock and alarm of MusicCast clock radios: time sync, 12/24-hour format, and the alarm — writable where the device takes it |
 | `hdmi` | the HDMI outputs and standby-through |
 | `remote` | `remote.cursor` and `remote.menu` — the on-screen remote: up, down, left, right, select, return, home; zones with a remote of their own carry it under `multiroom.zone2.remote.*` |
-| `advanced` | setup-level values: `advanced.maxVolume`, `advanced.inputNames.*`, speaker settings (`advanced.speakers.*`, speaker A/B, pattern), `advanced.irSensor`, `advanced.displayBrightness`, auto power standby |
+| `advanced` | setup-level values: `advanced.maxVolume`, speaker settings (`advanced.speakers.*`, speaker A/B, pattern), `advanced.irSensor`, `advanced.displayBrightness`, auto power standby |
 
 ## Switching whole groups off
 
