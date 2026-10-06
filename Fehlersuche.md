@@ -122,13 +122,14 @@ antworten, sagt das Log es einmal (`… answers at 192.168.1.20 now, the device 
 
 ## Hilfe bekommen
 
-Mach ein [Issue](https://github.com/iobroker-community-adapters/ioBroker.yamaha/issues) auf und häng
+Mach eine [Gerätemeldung](https://github.com/iobroker-community-adapters/ioBroker.yamaha/issues/new?template=device-support.yml) auf und häng
 einen **Diagnosebericht** an: Instanz-Einstellungen → Reiter **Experte** → Receiver wählen →
 **Diagnosebericht erstellen**. Der Adapter liest den Receiver über jedes Protokoll, das er spricht — nur
 lesend, nichts wird geändert — und speichert eine Datei mit dem, was er kann, was er antwortet, seinen
 Datenpunkten und den letzten Logzeilen des Adapters, debug eingeschlossen. Adressen, Seriennummern,
 Netz-, Raum- und Eingangsnamen werden durch Platzhalter ersetzt, bevor die Datei den Adapter verlässt, auch bei
-einem Receiver, der gerade nicht verbunden ist; der Adapter behält keine Kopie. In der Datei sagt
+einem Receiver, der gerade nicht verbunden ist; der Adapter schreibt nichts auf die Festplatte und hält den Bericht nur
+im Speicher, bis dein Browser ihn hat. In der Datei sagt
 `complete`, ob das Lesen bis zum Ende lief, und `failed` nennt die Fragen, auf die der Receiver nicht
 geantwortet hat. Der Bericht braucht eine laufende Instanz — der Reiter sagt es, wenn sie gestoppt ist.
 

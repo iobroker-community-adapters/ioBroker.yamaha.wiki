@@ -115,12 +115,13 @@ somewhere else, the log says so once (`… answers at 192.168.1.20 now, the devi
 
 ## Getting help
 
-[Open an issue](https://github.com/iobroker-community-adapters/ioBroker.yamaha/issues) and attach a
+[Open a device report](https://github.com/iobroker-community-adapters/ioBroker.yamaha/issues/new?template=device-support.yml) and attach a
 **diagnostics report**: instance settings → tab **Expert** → pick the receiver → **Create diagnostics
 report**. The adapter reads the receiver over every protocol it speaks — read only, nothing is changed —
 and saves one file with what it can do, what it answers, its datapoints and the adapter's recent log
 lines, debug included. Addresses, serial numbers, network, room and input names are replaced by markers before
-the file leaves the adapter, also for a receiver that is not connected; the adapter keeps no copy. In the
+the file leaves the adapter, also for a receiver that is not connected; the adapter writes nothing to disk and holds the report in memory only until
+your browser has it. In the
 file, `complete` says whether the read ran to its end, and `failed` lists the questions the receiver did
 not answer. The report needs a running instance — the tab says so when it is stopped.
 
