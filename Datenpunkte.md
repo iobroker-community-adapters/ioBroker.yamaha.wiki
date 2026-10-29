@@ -29,7 +29,9 @@ yamaha.0.<Modell>-<Ende der Seriennummer>   z. B. yamaha.0.rx-v6a-1a2b
 
 Zonen wiederholen dieselbe Form: `multiroom.zone2.volume`, `multiroom.zone2.volumeUp`,
 `multiroom.zone2.volumeDown`, `multiroom.zone2.muteLevel`, `multiroom.zone2.player.artist` und so
-weiter. Was für das ganze Gerät gilt (Party-Modus, Master-Power, die MusicCast-Gruppe), steht direkt
+weiter. Ihre Namen tragen die Zone („Zone 2 Stumm“), so wie ein Listenplatz Liste und Platz nennt („Favoriten 3:
+Name“) und das Preset einer Quelle die Quelle — keine zwei Datenpunkte eines Geräts heißen gleich. Was für das ganze
+Gerät gilt (Party-Modus, Master-Power, die MusicCast-Gruppe), steht direkt
 in `multiroom`.
 
 ## Der Verstärker-Kern — nie abschaltbar

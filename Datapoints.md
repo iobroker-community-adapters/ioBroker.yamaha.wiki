@@ -29,6 +29,8 @@ yamaha.0.<model>-<end of serial>          e.g. yamaha.0.rx-v6a-1a2b
 
 Zones repeat the same shape: `multiroom.zone2.volume`, `multiroom.zone2.volumeUp`, `multiroom.zone2.volumeDown`,
 `multiroom.zone2.muteLevel`, `multiroom.zone2.player.artist` and so on.
+Their names carry the zone ("Zone 2 Mute"), just as a list slot names its list and slot ("Favourites 3: Name") and a
+source's preset its source — no two datapoints of one device share a name.
 What is device-wide (party mode, master power, the MusicCast group) sits directly in `multiroom`.
 
 ## The amplifier core — never switched off
