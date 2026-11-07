@@ -96,7 +96,7 @@ fasst den anderen nie an — den Umzug machst du selbst.
 ## Von 1.x, 2.x oder 3.0
 
 Ganz normal updaten. Der Adapter meldet jede Baum-Änderung mit einem Dialog und räumt hinter sich
-auf. Fünf Änderungen sind es wert, sie zu kennen:
+auf. Sechs Änderungen sind es wert, sie zu kennen:
 
 - **2.2.0** — `player.elapsedTime` und `player.totalTime` wurden Zahlen in Sekunden. Die lesbare Form
   (`1:23`) steht seither in `player.elapsedTimeText` und `player.totalTimeText`.
@@ -128,6 +128,12 @@ auf. Fünf Änderungen sind es wert, sie zu kennen:
   auf jedem Protokoll. Der Name von Zone B zieht von `multiroom.zoneB.name` nach
   `multiroom.zoneB.zoneName`, wie bei jeder Zone. Der erste Start liest jeden Receiver neu ein, das kann
   je Receiver ein paar Minuten dauern.
+- **3.4.0** — die Geräteliste zieht aus den Instanz-Einstellungen in die Geräteobjekte: ein Gerät auf
+  seiner Karte hinzufügen, ändern oder löschen startet den Adapter nicht mehr neu. Der erste Start zieht
+  die Liste um und startet einmal neu. Danach nicht auf 3.3.0 zurückgehen: 3.3.0 findet eine leere
+  Geräteliste und löscht die Bäume der eingetragenen und der seit dem Update gefundenen Geräte.
+  Datenpunkte der Zonen 2 bis 4 und der Zone B tragen ihre Zone im Namen („Zone 2 Stumm“, die Ids
+  bleiben), `advanced.yncaPort` fällt weg, und der erste Start liest jeden Receiver neu ein.
 
 ## Kommst du nicht weiter?
 

@@ -94,7 +94,7 @@ touches the other one — you do the move yourself.
 ## Coming from 1.x, 2.x or 3.0
 
 Update normally. The adapter announces each tree change with a dialog and cleans up behind itself.
-Five changes are worth knowing:
+Six changes are worth knowing:
 
 - **2.2.0** — `player.elapsedTime` and `player.totalTime` became numbers in seconds. The readable
   form (`1:23`) moved to `player.elapsedTimeText` and `player.totalTimeText`.
@@ -122,6 +122,12 @@ Five changes are worth knowing:
   the `input` dropdown, on every protocol. Zone B's name moves from `multiroom.zoneB.name` to
   `multiroom.zoneB.zoneName`, like every zone's. The first start reads each receiver again, which can take
   a few minutes per receiver.
+- **3.4.0** — the device list moves from the instance settings into the device objects: adding,
+  changing or deleting a device on its card no longer restarts the adapter. The first start moves the
+  list and restarts once. Do not go back to 3.3.0 afterwards: 3.3.0 finds an empty device list and
+  deletes the trees of the devices you entered and of the devices found since the update. Datapoints of
+  zones 2 to 4 and Zone B carry their zone in the name ("Zone 2 Mute", the ids stay), `advanced.yncaPort`
+  is gone, and the first start reads each receiver again.
 
 ## Still stuck?
 

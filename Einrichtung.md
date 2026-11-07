@@ -55,7 +55,8 @@ Geräten** bewirkt und was die Gerätekarten zeigen und bearbeiten lassen, gehö
 steht in der [Adapter-Dokumentation](https://github.com/iobroker-community-adapters/ioBroker.yamaha/blob/master/docs/de/README.md). Darunter gilt eine Regel: **Die Objekt-Id ist das
 Modell des Geräts und das Ende seiner Seriennummer** (`rx-v6a-1a2b`), einmal festgelegt und nie
 geändert — was du eintippst, ist der Anzeigename; eine Umbenennung kostet dich also nie Datenpunkte,
-Verläufe oder VIS-Verknüpfungen.
+Verläufe oder VIS-Verknüpfungen. Jedes Gerät trägt seinen Platz in der Liste in seinem eigenen
+Geräteobjekt; ein Gerät auf seiner Karte hinzufügen, ändern oder löschen startet deshalb nichts neu.
 
 ## Die Einstellung „XML-Abfrageintervall (Sekunden)"
 

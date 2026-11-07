@@ -42,6 +42,8 @@ network for devices** does, and what the device cards show and let you edit is p
 is in the [adapter documentation](https://github.com/iobroker-community-adapters/ioBroker.yamaha/blob/master/docs/en/README.md). Underneath, one rule matters: **the object id is the
 device's model and the end of its serial number** (`rx-v6a-1a2b`), decided once and never changed —
 what you type is the display name, so renaming never costs you datapoints, history or VIS bindings.
+Each device keeps its place in the list in its own device object, so adding, changing or deleting a
+device on its card restarts nothing.
 
 ## The setting "XML query interval (seconds)"
 
