@@ -122,12 +122,14 @@ Six changes are worth knowing:
   the `input` dropdown, on every protocol. Zone B's name moves from `multiroom.zoneB.name` to
   `multiroom.zoneB.zoneName`, like every zone's. The first start reads each receiver again, which can take
   a few minutes per receiver.
-- **3.4.0** — the device list moves from the instance settings into the device objects: adding,
+- **3.5.0** — it needs js-controller 8.0.2 and admin 8.3.27 or newer. The device list moves from the instance settings into the device objects: adding,
   changing or deleting a device on its card no longer restarts the adapter. The first start moves the
-  list and restarts once. Do not go back to 3.3.0 afterwards: 3.3.0 finds an empty device list and
-  deletes the trees of the devices you entered and of the devices found since the update. Datapoints of
+  list and restarts once. Do not go back to 3.4.0 or older afterwards: those versions find an empty device list and
+  delete the trees of the devices you entered and of the devices found since the update. Datapoints of
   zones 2 to 4 and Zone B carry their zone in the name ("Zone 2 Mute", the ids stay), `advanced.yncaPort`
-  is gone, and the first start reads each receiver again.
+  is gone, and the first start reads each receiver again. When a device gets its new id, aliases pointing at it
+  follow. What happens to a
+  datapoint you record when the adapter no longer provides it is a setting now: **Delete datapoints with recording**.
 
 ## Still stuck?
 

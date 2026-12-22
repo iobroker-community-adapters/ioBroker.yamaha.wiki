@@ -128,12 +128,14 @@ auf. Sechs Änderungen sind es wert, sie zu kennen:
   auf jedem Protokoll. Der Name von Zone B zieht von `multiroom.zoneB.name` nach
   `multiroom.zoneB.zoneName`, wie bei jeder Zone. Der erste Start liest jeden Receiver neu ein, das kann
   je Receiver ein paar Minuten dauern.
-- **3.4.0** — die Geräteliste zieht aus den Instanz-Einstellungen in die Geräteobjekte: ein Gerät auf
+- **3.5.0** — braucht js-controller 8.0.2 und Admin 8.3.27 oder neuer. Die Geräteliste zieht aus den Instanz-Einstellungen in die Geräteobjekte: ein Gerät auf
   seiner Karte hinzufügen, ändern oder löschen startet den Adapter nicht mehr neu. Der erste Start zieht
-  die Liste um und startet einmal neu. Danach nicht auf 3.3.0 zurückgehen: 3.3.0 findet eine leere
-  Geräteliste und löscht die Bäume der eingetragenen und der seit dem Update gefundenen Geräte.
+  die Liste um und startet einmal neu. Danach nicht auf 3.4.0 oder älter zurückgehen: diese Versionen finden eine leere
+  Geräteliste und löschen die Bäume der eingetragenen und der seit dem Update gefundenen Geräte.
   Datenpunkte der Zonen 2 bis 4 und der Zone B tragen ihre Zone im Namen („Zone 2 Stumm“, die Ids
-  bleiben), `advanced.yncaPort` fällt weg, und der erste Start liest jeden Receiver neu ein.
+  bleiben), `advanced.yncaPort` fällt weg, und der erste Start liest jeden Receiver neu ein. Bekommt ein Gerät seine
+  neue Id, ziehen Aliase darauf mit. Was mit einem aufgezeichneten Datenpunkt
+  geschieht, den der Adapter nicht mehr anbietet, ist jetzt eine Einstellung: **Datenpunkte mit Aufzeichnung löschen**.
 
 ## Kommst du nicht weiter?
 
