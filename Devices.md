@@ -17,7 +17,7 @@ Read on if you want to know what your device class can do, or why a datapoint yo
 | **Wireless speaker** | MusicCast 20/50, WX, ISX | MusicCast | playback, multiroom, a tuner only where the model has one (e.g. ISX); one zone |
 | **Soundbar** | YSP, YAS, ATS, SR-B | MusicCast | playback, sound programs; one zone |
 | **CD receiver / network player** | CRX, MCR, CD-NT | MusicCast | playback including the CD drive |
-| **Receiver before ~2010** | RX-V from about 2008 | XML | power, volume, input, sound program, what is playing, the menu of the network sources; an older dialect with less detail |
+| **Receiver before ~2010** | RX-V from about 2008 | XML | power, volume, input, sound program, tone and the sound switches the receiver answers for, what is playing, the menu of the network sources; an older dialect with less detail |
 
 ## Why your neighbour's receiver has other datapoints
 

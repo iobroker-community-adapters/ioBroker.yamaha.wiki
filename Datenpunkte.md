@@ -108,7 +108,7 @@ Tuner, Spotify, ein Server oder das CD-Laufwerk ist. Du musst nicht je Quelle wo
   `player.netPlayer.playlistNames.1.name` — neben der JSON-Liste, ein
   Skript liest also einen Wert statt zu zerlegen. `player.netPlayer.presetSave` und
   `player.netPlayer.presetClear` speichern und löschen einen Favoriten, `player.netPlayer.playErrorText`
-  sagt in Worten, warum etwas nicht spielt, `player.netPlayer.playPosition` springt im Titel,
+  sagt in Worten, warum etwas nicht spielt — mit den Worten des Geräts, wo es welche liefert, `player.netPlayer.playPosition` springt im Titel,
   `player.netPlayer.queueLength` / `player.netPlayer.queuePosition` sagen, wo in der Warteschlange es steht, und
   `player.netPlayer.queueTracks.1.name` … trägt je einen Titel der Warteschlange
 
@@ -138,6 +138,14 @@ Beschreibbar ist jeder davon, wo das Gerät einen Weg zum Setzen meldet. Bässe 
 Protokoll Dezibel; auf einem reinen MusicCast-Gerät behält `sound.subwooferTrim` die eigenen Stufen des
 Geräts, weil die Größe einer Stufe je Modell anders ist und keine Spezifikation sie nennt.
 `sound.adaptiveDrc` ist ein Schalter.
+
+MusicCast-Geräte, die sie melden, bieten außerdem `sound.surroundAI` und für Auro-3D `sound.auro3dMode`,
+`sound.auroMaticPreset` und `sound.auroMaticStrength`. `sound.contentsDisplay` schaltet die Titelinformationen im
+Display des Geräts. `hdmi.videoPreset` wählt eines der im Receiver gespeicherten Video-Presets.
+
+Bei Receivern von 2008 bis 2011, die diese Funktionen nicht selbst nennen, fragt der Adapter jede einzeln ab — Klangregelung,
+Pure Direct, Adaptive DRC, CINEMA DSP 3D, Dialoganhebung, Party-Modus, Video-Preset — und legt den Datenpunkt nur an, wenn der
+Receiver antwortet.
 
 ## `multiroom` — Zonen und Gruppen
 

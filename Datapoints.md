@@ -105,7 +105,7 @@ place per source.
   `player.netPlayer.recentItems.1.input`,
   `player.netPlayer.playlistNames.1.name` — next to the JSON list, so a script reads one value instead of
   parsing. `player.netPlayer.presetSave` and `player.netPlayer.presetClear` store and clear a favourite,
-  `player.netPlayer.playErrorText` says in words why something did not play,
+  `player.netPlayer.playErrorText` says in words why something did not play — in the device's own words where it gives them,
   `player.netPlayer.playPosition` jumps within the track, `player.netPlayer.queueLength` /
   `player.netPlayer.queuePosition` tell where in the queue it is, and `player.netPlayer.queueTracks.1.name` … holds one
   track of the queue each
@@ -134,6 +134,13 @@ audio signal under `sound.signal.*` (format, bitrate, sample rate). Each of them
 the device declares a way to set it. Bass and treble are decibels on every protocol; on a MusicCast-only device
 `sound.subwooferTrim` keeps the device's own steps, because the size of a step differs by model and no
 specification names it. `sound.adaptiveDrc` is a switch.
+
+MusicCast devices that report them also offer `sound.surroundAI` and, for Auro-3D, `sound.auro3dMode`,
+`sound.auroMaticPreset` and `sound.auroMaticStrength`. `sound.contentsDisplay` switches the track information on
+the device's front panel. `hdmi.videoPreset` picks one of the video presets stored in the receiver.
+
+On receivers from 2008 to 2011 without a description of these functions the adapter asks for each one — tone, Pure Direct,
+Adaptive DRC, CINEMA DSP 3D, dialogue lift, party mode, video preset — and creates the datapoint only if the receiver answers.
 
 ## `multiroom` — zones and groups
 
