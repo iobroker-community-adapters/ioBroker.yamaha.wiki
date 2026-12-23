@@ -99,15 +99,14 @@ Lösche die `musiccast`-Instanz — siehe [Umstieg](Umstieg).
 ## „Ich habe ein Gerät gelöscht und es kommt wieder"
 
 Löschen ist endgültig. Der Löschknopf auf einer Karte fragt zuerst und sagt, was mit dem Gerät
-geht: alle seine Datenpunkte, ihre Historie und jede Visualisierungs-Bindung. Ein per Netzsuche
+geht: alle seine Datenpunkte. Was mit Datenpunkten geschieht, die du aufzeichnest, und mit ihren
+aufgezeichneten Daten, bestimmen die zwei Löschoptionen in den Einstellungen. Ein per Netzsuche
 gefundenes Gerät steht danach auf der Ausschlussliste — keine Suche nimmt es wieder auf, bis du es
 wieder zulässt:
 
 - **+ Hinzufügen** über seine IP-Adresse, oder
 - **Ausgeschlossene Geräte…** über der Geräteliste öffnen, anhaken, und die nächste Suche nimmt es
   wieder auf.
-
-Ein von Hand eingetragenes Gerät verschwindet mit einem Neustart der Instanz aus der Liste.
 
 ## „Mein Receiver hat eine neue IP-Adresse"
 

@@ -95,13 +95,12 @@ Delete the `musiccast` instance — see [Upgrade](Upgrade).
 ## "I deleted a device and it came back"
 
 Deleting is final. The delete button on a card asks first and tells you what goes with the
-device: all of its datapoints, their history and every visualisation binding. A device the network
-search found is then on the exclusion list — no search adds it again until you let it back in:
+device: all of its datapoints. What happens to datapoints you record and to their recorded data is
+up to the two deletion options in the settings. A device the network search found is then on the
+exclusion list — no search adds it again until you let it back in:
 
 - **+ Add** it by its IP address, or
 - open **Excluded devices…** above the device list, tick it, and the next search takes it back.
-
-A device you entered by hand disappears from the list with a restart of the instance.
 
 ## "My receiver got a new IP address"
 
