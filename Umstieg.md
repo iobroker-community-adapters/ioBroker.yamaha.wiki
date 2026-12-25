@@ -135,7 +135,7 @@ auf. Sechs Änderungen sind es wert, sie zu kennen:
   Datenpunkte der Zonen 2 bis 4 und der Zone B tragen ihre Zone im Namen („Zone 2 Stumm“, die Ids
   bleiben), `advanced.yncaPort` fällt weg, und der erste Start liest jeden Receiver neu ein. Bekommt ein Gerät seine
   neue Id, ziehen Aliase darauf mit. Was mit einem aufgezeichneten Datenpunkt
-  geschieht, den der Adapter nicht mehr anbietet, ist jetzt eine Einstellung: **Datenpunkte mit Aufzeichnung löschen**.
+  geschieht, den der Adapter nicht mehr anbietet, ist jetzt eine Einstellung: **Datenpunkte löschen**.
 
 ## Kommst du nicht weiter?
 

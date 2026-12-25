@@ -129,7 +129,7 @@ Six changes are worth knowing:
   zones 2 to 4 and Zone B carry their zone in the name ("Zone 2 Mute", the ids stay), `advanced.yncaPort`
   is gone, and the first start reads each receiver again. When a device gets its new id, aliases pointing at it
   follow. What happens to a
-  datapoint you record when the adapter no longer provides it is a setting now: **Delete datapoints with recording**.
+  datapoint you record when the adapter no longer provides it is a setting now: **Delete datapoints**.
 
 ## Still stuck?
 
